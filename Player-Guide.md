@@ -1,7 +1,7 @@
 ## FAQ
 
 * **I don't like your color choice for *\<some indicator\>*. Could you make it *\<some other color\>* instead?**
-    * No, I like it how it is. However, you can change it yourself in the config file; see the Configuration section below.
+    * No, I like it how it is. However, you can change it yourself in the config file; see the [Configuration](#Configuration) section below.
 * **I have a feature request.**
     * Great! Please check [Planned Features](/KSPSnark/IndicatorLights/wiki/Planned-Features) to see if I've already got it on my list. If you don't see it, please post it on the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to let me know!
 * **Could you add a patch to make IndicatorLights compatible with *\<some other mod\>*?**
@@ -87,7 +87,7 @@ Various crew modules now have status indicators to show occupancy.  The followin
 * Indicators light up when crew slot is occupied; dark when empty.
 * Color indicates profession (orange = pilot, green = engineer, blue = scientist, white = tourist).
 * I was concerned about these being annoying (the "Christmas tree" effect), so they're toggleable on/off, and are **off by default**. You can activate them via right-click menu or action groups.
-* However, if you really like them and want them **on** by default, there's a config setting for that (see below).
+* However, if you really like them and want them **on** by default, there's a config setting for that ([see below](#configuration)).
 * **Note:** They don't light up in the editor, only in flight. Eventually I may add that, but it's a lot of code for a minor feature, so it's low priority for now.
 * Eventually, I intend to add indicators to the rest of the crewed parts. (For anyone who can't wait, you can do this yourself via ModuleManager config.)
 
