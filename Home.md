@@ -26,6 +26,19 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
 * It's also not "style-complete":  there are parts in here that have only very rudimentary models, with known cosmetic issues. I'm more of a programmer than a modeler.  I'll be revisiting the visual style later; right now I'm focusing on adding the functionality I want.
 * Until I get to the point that I call it "released" rather than "pre-release", I reserve the right to make breaking changes when updating to new versions.
 
+
+---
+## Documentation
+
+* **[Player Guide](/KSPSnark/IndicatorLights/wiki/Player-Guide):** For playing KSP with IndicatorLights. Describes all current features.
+    * New parts
+    * Enhancements to stock parts
+    * Customizing IndicatorLights
+* **[Modder's Reference](/KSPSnark/IndicatorLights/wiki/Modder's-Reference):** The complete reference manual to IndicatorLights.
+    * How it works
+    * All PartModule definitions
+    * Examples of how to create custom behaviors
+
 ---
 ## Gallery
 ![BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
@@ -33,8 +46,7 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
 ![fuel cell](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/fuel%20cell.png)
 ![fuel cell array](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/fuel%20cell%20array.png)
 ![reaction wheels](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/reaction%20wheels.png)
-![docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
-![crew indicators](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
+![docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png) ![crew indicators](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
 ![ISRU](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/isru.png)
 
 
