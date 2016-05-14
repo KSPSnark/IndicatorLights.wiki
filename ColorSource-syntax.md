@@ -25,10 +25,10 @@ What we really need is a simple "color definition language" that allows flexibly
 
 The following types of ColorSource are supported:
 
-* Literal colors (e.g. "red")
-* Default (logical) colors (e.g. "off", or "resource full", or "scientist")
-* Reference (e.g. "whatever the current output is of controller X")
-* Functional (e.g. "a repeating blink between *\<some color source\>* and *\<some other color source\>*")
+* [Literal colors](#literal-color) (e.g. "red")
+* [Default (logical) colors](#default-logical-color) (e.g. "off", or "resource full", or "scientist")
+* [Reference](#reference) (e.g. "whatever the current output is of controller X")
+* [Functional](#functional) (e.g. "a repeating blink between *\<some color source\>* and *\<some other color source\>*")
 
 The following sections describe the syntax for each of these types of ColorSource.
 
