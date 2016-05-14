@@ -27,3 +27,6 @@ If you're using Blender and Unity to create your own meshes, a few tips about wh
 * Recommended:  Pick a fairly dark color for the diffuse color of your material.  White = bad.
     * Again, the reason is that a brightly-diffuse-colored material (i.e. its "native" color when the light is turned off) makes it hard to see the light in the daytime.
     * It doesn't have to be black-- but try to keep it to a dim gray, at most.
+
+### What next?
+After you've got your mesh ready, you'll want to [set up a ModuleControllableEmissive](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleControllableEmissive) to point at it.
