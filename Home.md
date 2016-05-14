@@ -38,6 +38,7 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
     * How it works
     * All PartModule definitions
     * Examples of how to create custom behaviors
+* **[Planned Features](/KSPSnark/IndicatorLights/wiki/Planned-Features):** My thoughts on future enhancements to IndicatorLights.
 
 ---
 ## Gallery
