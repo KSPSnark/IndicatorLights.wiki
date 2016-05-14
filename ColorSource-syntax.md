@@ -27,19 +27,53 @@ The following types of ColorSource are supported:
 
 * Literal colors (e.g. "red")
 * Default (logical) colors (e.g. "off", or "resource full", or "scientist")
-* Controller reference (e.g. "whatever the current output is of controller X")
+* Reference (e.g. "whatever the current output is of controller X")
 * Functional (e.g. "a repeating blink between *\<some color source\>* and *\<some other color source\>*")
 
 The following sections describe the syntax for each of these types of ColorSource.
 
 ---
 ## Literal color
-TODO
+
+This is the simplest form of ColorSource; it just specifies the RGB components of a constant color.
+
+A literal ColorSource has the form:
+
+**`#dddddd`**
+
+...where the `d`'s are hexadecimal digits 0-9, A-F.  The first two digits are the red component, the next two are green, the last two are blue.  Some examples:
+
+* `#000000` - black
+* `#FF0000` - red
+* `#00FF00` - green
+* `#0000FF` - blue
+* `#FFFFFF` - white
+
+...You actually won't find many instances of literal colors in the part config that comes with IndicatorLights. That's because choosing a color like this means that the user can't *configure* it, which isn't super user-friendly.
+
+However, one place you *will* see a lot of this syntax is in the `config.xml` config file that the mod writes to `PluginData/IndicatorLights` when it runs; that's where the default colors are configured (see next section).
+
 
 ## Default (logical) color
-TODO
 
-## Controller reference
+IndicatorLights makes extensive use of "default" (logical) colors. These are colors that are specified by *role* rather than as a particular RGB value.
+
+A default ColorSource has the form
+
+**`$Name`**
+
+...where "Name" must be one of a set of pre-defined values.  You can find the full list of these values in the enum located in [DefaultColor.cs](/KSPSnark/IndicatorLights/blob/master/src/DefaultColor.cs). Some examples of default ColorSources:
+
+* `$Off`
+* `$LowResource`
+* `$DockingCrossfeedOn`
+
+...there are quite a few of these, and the list is gradually growing as IndicatorLights adds new features.
+
+With the exception of `$Off` (which is hard-coded to black), the RGB value for every one of these logical colors is read at run time from the `PluginData/IndicatorLights/config.xml` file.  This is important, because it allows users to configure these colors to suit themselves.  That's not just a matter of personal taste-- a significant portion of the population has color-blindness issues, and may have trouble distinguishing certain colors.
+
+
+## Reference
 TODO
 
 ## Functional
