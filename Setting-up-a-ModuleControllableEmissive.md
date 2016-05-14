@@ -94,3 +94,8 @@ For an example of this design in action, see the [Clamp-O-Tron Sr. docking port 
 * Therefore, there's one ModuleControllableEmissive for the three `squareLamp` meshes, and one ModuleControllableEmissive for the three`squareLamp2` meshes.
 * Both of those ModuleControllableEmissives have ***the same*** `emissiveName = indicator`.
 * That accomplishes what we want, because any ModuleEmissiveController that we later set up (see below) to point at the emissive named `indicator` will automatically drive *every* ModuleControllableEmissive with that name.
+
+
+---
+## What next?
+After you've got your ModuleControllableEmissive (or multiple ones) ready, you'll want to [set up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController) to point at it.
