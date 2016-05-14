@@ -108,6 +108,10 @@ Maybe your part has several meshes on it, and you want them all to turn on and o
 
 That's easy:  in this case, all of those meshes happen to have **exactly the same name** as each other. Therefore, we only need a *single* ModuleControllableEmissive to drive them.
 
+That's because by default, **a ModuleControllableEmissive will drive *ALL* meshes that have the same name as the `target` value.**
+
+(If you want it not to... you can do that with an *index specifier*, see below.)
+
 
 ### Referencing *specific* meshes, when there are lots of them with the same name
 
@@ -128,7 +132,7 @@ Unlike the case of the Z4K battery described above, however, they do *not* all f
 
 That means we need to set up one ModuleEmissiveController for each group-of-meshes-that-act-together-as-a-unit.  In other words, we will need four ModuleEmissiveControllers.  But how do we tell each one *which* of the 12 meshes it should connect to?
 
-We do that with an *index specifier* at the end of the `target`, like this:
+We do that with an **index specifier** at the end of the `target`, like this:
 
     MODULE {
         name = ModuleControllableEmissive
