@@ -1,3 +1,8 @@
+## Before you begin
+Before you can set up a ModuleControllableEmissive, you need to have a mesh (or set of meshes) on your part which the ModuleControllableEmissive will point to.
+
+If you haven't done that already, here's [how to find or set up such a mesh](/KSPSnark/IndicatorLights/wiki/How-to-find-(or-add)-a-mesh-to-use-for-an-indicator-light).
+
 ## What to do
 A ModuleControllableEmissive has just two properties which you must set, in order for it to be usable:
 
