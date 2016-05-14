@@ -1,7 +1,7 @@
 ## FAQ
 
 * **I don't like your color choice for *\<some indicator\>*. Could you make it *\<some other color\>* instead?**
-    * No, I like it how it is. However, you can change it yourself in the config file; see the [Configuration](#Configuration) section below.
+    * No, I like it how it is. However, you can change it yourself in the config file; see the [Configuration](#configuration) section below.
 * **I have a feature request.**
     * Great! Please check [Planned Features](/KSPSnark/IndicatorLights/wiki/Planned-Features) to see if I've already got it on my list. If you don't see it, please post it on the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to let me know!
 * **Could you add a patch to make IndicatorLights compatible with *\<some other mod\>*?**
