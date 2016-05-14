@@ -46,7 +46,7 @@ The following sections on the page will go into detail about just how to set up 
 
 ---
 
-## Finding or adding a mesh to use
+## Step 1: Finding or adding a mesh to use
 
 For IndicatorLights to work, there must be a mesh somewhere on the object that has an emissive material.
 
@@ -69,7 +69,7 @@ Here's an example of adding a mesh via ModuleManager config, from [IndicatorLigh
 
 
 ---
-## Setting up ModuleControllableEmissive
+## Step 2: Setting up ModuleControllableEmissive
 
 A ModuleControllableEmissive has just two properties which you must set, in order for it to be usable:
 
@@ -160,3 +160,8 @@ For an example of this design in action, see the [Clamp-O-Tron Sr. docking port 
 * Therefore, there's one ModuleControllableEmissive for the three `squareLamp` meshes, and one ModuleControllableEmissive for the three`squareLamp2` meshes.
 * Both of those ModuleControllableEmissives have ***the same*** `emissiveName = indicator`.
 * That accomplishes what we want, because any ModuleEmissiveController that we later set up (see below) to point at the emissive named `indicator` will automatically drive *every* ModuleControllableEmissive with that name.
+
+
+---
+## Step 3: Setting up ModuleEmissiveController
+TODO
