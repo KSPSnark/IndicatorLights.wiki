@@ -97,7 +97,7 @@ Example of a ModuleControllableEmissive:
         // Full path, because this example is for a MM add-on mesh
         target = IndicatorLights/Meshes/nubbinLamp 
 
-        // This is the "name" of this module, which controllers will use for identifying it
+        // The "name" of this module. Controllers use this for identifying it.
         emissiveName = indicator
     }
 
