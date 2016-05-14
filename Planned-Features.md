@@ -1,4 +1,4 @@
-IndicatorLights is very much still under development.  Here's a sampling of some future features I'm considering adding at some point.  Caveat:  This list is in no particular order, nor is it a promise!
+IndicatorLights is very much still under development.  Here's a sampling of some future features I'm considering adding at some point.  Caveat:  This list is in no particular order... nor is it a promise... nor is it necessarily complete.
 
 * More standalone lights, like the BL-01 Indicator Light, in various shapes and sizes.
 * A revisit to the styling on the models. I suck at modeling; the current models are a rudimentary first attempt.
