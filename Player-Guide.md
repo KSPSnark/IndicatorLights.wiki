@@ -1,3 +1,14 @@
+## FAQ
+
+* **I don't like your color choice for *\<some indicator\>*. Could you make it *\<some other color\>* instead?**
+    * No, I like it how it is. However, you can change it yourself in the config file; see the Configuration section below.
+* **I have a feature request.**
+    * Great! Please post it on the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/).
+* **Could you add a patch to make IndicatorLights compatible with *\<some other mod\>*?**
+    * This is a common request. Still working on a good solution, stay tuned.
+* **I'm not a fan of the indicators you added to *\<some stock part\>*, I wish you left it alone.**
+    * Easily remedied. Each stock part I've modified has its own `.cfg` file, located in the `Parts` subdirectory of the IndicatorLights folder. Just delete the `.cfg` file for the part you don't like, and its indicators will go away.
+
 ## New parts
 At the moment there's just one part, the BL-01 Indicator Light:
 
