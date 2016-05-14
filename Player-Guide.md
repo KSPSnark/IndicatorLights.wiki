@@ -8,6 +8,8 @@
     * This is a common request. Still working on a good solution, stay tuned.
 * **I'm not a fan of the indicators you added to *\<some stock part\>*, I wish you left it alone.**
     * Easily remedied. Each stock part I've modified has its own `.cfg` file, located in the `Parts` subdirectory of the IndicatorLights folder. Just delete the `.cfg` file for the part you don't like, and its indicators will go away.
+* **Do the lights use any electricity?**
+    * No, they don't consume any resources at all, and work fine without electricity.
 
 ## New parts
 At the moment there's just one part, the BL-01 Indicator Light:
