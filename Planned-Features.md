@@ -11,5 +11,6 @@ IndicatorLights is very much still under development.  Here's a sampling of some
 * More customization options for modders who want to incorporate IndicatorLights functionality into their parts.
 * Ability to have "place-anywhere" lights whose status is tied to some other player-specified part (e.g. "this light over *here* shows the status of that engine over *there*").
 * More complex indicators (e.g. panels of multiple lights)
+* More detailed error checking, logging, etc. to assist modders with debugging why-doesn't-this-config-work problems
 
 If there's a feature idea that you'd love to have, and don't see it in the above list, I'd love to hear from you!  Please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to let me know.
