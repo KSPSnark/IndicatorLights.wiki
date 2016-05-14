@@ -53,7 +53,18 @@ A literal ColorSource has the form:
 
 However, one place you *will* see a lot of this syntax is in the `config.xml` config file that the mod writes to `PluginData/IndicatorLights` when it runs; that's where the default colors are configured (see next section).
 
+**Example**
 
+    MODULE {
+        name = ModuleToggleLED
+        activeColor = #FFFF00
+        inactiveColor = #000000
+    }
+
+...the above would be a controller whose output is bright yellow (`#FFFF00`) when switched on, and totally dark (`#000000`, black) when switched off.
+
+
+---
 ## Default (logical) color
 
 IndicatorLights makes extensive use of "default" (logical) colors. These are colors that are specified by *role* rather than as a particular RGB value.
@@ -72,9 +83,40 @@ A default ColorSource has the form
 
 With the exception of `$Off` (which is hard-coded to black), the RGB value for every one of these logical colors is read at run time from the `PluginData/IndicatorLights/config.xml` file.  This is important, because it allows users to configure these colors to suit themselves.  That's not just a matter of personal taste-- a significant portion of the population has color-blindness issues, and may have trouble distinguishing certain colors.
 
+**Example**
 
+    MODULE {
+        name = ModuleToggleLED
+        activeColor = $DockingCrossfeedOn
+        inactiveColor = $DockingCrossfeedOff
+    }
+
+...the above would be a controller whose output is the "crossfeed on" color when switched on, and the "crossfeed off" color when switched off.  Both of those colors would be whatever is read from the `config.xml` file.
+
+---
 ## Reference
-TODO
+This is a simple but powerful feature that enables chaining together sequences of controllers to create complex behavior.
 
+A *reference* ColorSource is simply the "name" of some module on the part which functions as a ColorSource-- in practice, some subclass of ModuleResourceController.
+
+The syntax is very simple.  There are two basic use cases:
+
+* **By name:** The ModuleEmissiveController base class (and therefore all its subclasses) has a `controllerName` property.  (See [Setting up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController) for details.)  You can use that name as a reference ColorSource.  If a controller on the part has set its `controllerName` to "foo", for example, then you can simply use the string "foo" as a ColorSource value, which means "go find the controller whose name is 'foo' and use its current output color".
+* **By class:** If a controller doesn't set its `controllerName` property (i.e. the value is empty or null), then you can refer to it by its class name, e.g "ModuleCrewIndicator" or "ModuleResourceIndicator" or whatever.
+
+Note that you can only use the class name for a controller if it *doesn't* set a `controllerName`.  Essentially, what using the class name does is, "find the first module on the part of this type that doesn't have a `controllerName` set, and use the output color of that."
+
+**Example**
+
+    MODULE {
+        name = ModuleToggleLED
+        activeColor = foo
+        inactiveColor = ModuleCrewIndicator
+    }
+
+...the behavior of this controller would be as follows:  When switched on, its output will be whatever the output is of the controller on this part whose `controllerName` is "foo".  When switched off, its output will be whatever the output is of the first ModuleCrewIndicator on the part.
+
+
+---
 ## Functional
 TODO
