@@ -41,9 +41,9 @@ Maybe your part has several meshes on it, and you want them all to turn on and o
 
 That's easy:  in this case, all of those meshes happen to have **exactly the same name** as each other. Therefore, we only need a *single* ModuleControllableEmissive to drive them.
 
-That's because by default, **a ModuleControllableEmissive will drive *ALL* meshes that have the same name as the `target` value.**
+That's because by **default, a ModuleControllableEmissive will drive *ALL* meshes that have the same name as the `target` value.**
 
-(If you want it not to... you can do that with an *index specifier*, see below.)
+(If you want it not to do that... you can limit which meshes it uses via an *index specifier*, see below.)
 
 ---
 ## How to reference *specific* meshes, when there are lots of them with the same name
