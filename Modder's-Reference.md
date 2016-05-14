@@ -11,7 +11,7 @@ At minimum, for an IndicatorLight to work, there have to be three components in 
 
 ![diagram](http://i.imgur.com/wPfDzmi.png)
 
-ModuleEmissiveController is an abstract class which serves as the parent of a variety of specific controller types, which do different types of control. (The various controller types are listed later on this page.)
+ModuleEmissiveController is an abstract class which serves as the parent of a variety of specific controller types, which do different types of control.
 
 Generally, what the controller does is:
 
