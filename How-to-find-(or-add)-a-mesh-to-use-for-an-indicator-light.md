@@ -3,6 +3,13 @@ For IndicatorLights to work, there must be a mesh somewhere on the object that h
 * The mesh might be a built-in, "native" piece of the part itself.
 * Or the mesh might be something that's added via ModuleManager config.
 
+### If you're using an existing "native" mesh on a part
+
+Then there's nothing to do!  It's already good to go.
+
+
+### If you're using ModuleManager to add a mesh to a part
+
 If you're adding a mesh via ModuleManager, it could be your own, or you could use one of the meshes (`.mu` files) that's included in the [`Meshes` folder of IndicatorLights](/KSPSnark/IndicatorLights/tree/master/files/Meshes).
 
 Here's an example of adding a mesh via ModuleManager config, from [IndicatorLights' patch to the Z400 battery](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L16-L21):
