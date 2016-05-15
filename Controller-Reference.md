@@ -47,9 +47,19 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 ---
 ## ModuleCrewIndicatorToggle
-An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once.
-
-
+* **What it does:**
+    * An input toggle with UI and action groups.
+    * Useful for toggling sets of crew indicators on/off at once.
+drive an emissive.
+* **Things that use it:**
+    * [various crewable parts](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
+* **Usage notes:**
+    * This is a "special" controller that can *only* be used as a control input to other controllers; it can't actually activate/deactivate all indicators on the part at once.
+* **Fields:**
+    * `toggleName`:  Required. Identifies this toggle so that other controllers can reference it.
+    * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1pod.cfg#L41-L44)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCrewIndicatorToggle.cs)
 
 ---
 ## ModuleCustomBlink
