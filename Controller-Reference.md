@@ -48,7 +48,7 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 ---
 ## ModuleCrewIndicatorToggle
 * **What it does:**
-    * An input toggle with UI and action groups.
+    * An input toggle with UI and action groups. UI is available in-flight and in the editor.
     * Useful for toggling sets of crew indicators on/off at once.
 drive an emissive.
 * **Things that use it:**
@@ -63,7 +63,22 @@ drive an emissive.
 
 ---
 ## ModuleCustomBlink
-Blinking animation with editor UI that allows the player to customize the behavior.
+* **What it does:**
+    * Blinking animation with UI and action groups.
+    * Editor UI allows player to select the blink timing.
+    * Blinking on/off toggle UI is available in-flight and in editor.
+* **Things that use it:**
+    * [BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
+* **Usage notes:**
+    * If you want a blinking animation that does *not* have a UI for the player (i.e. behavior is fully specified in config), you don't need ModuleCustomBlink; you can just use a ["blink" ColorSource](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#blinksource1-millis1-source2-millis2).
+* **Fields:**
+    * `onColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display during the "on" phase of the blink cycle.
+    * `offColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display during the "off" phase of the blink cycle.
+    * `onMillis`:  Optional. A float, specifying the length of the "on" phase of the blink cycle, in milliseconds. Defaults to 500.
+    * `offMillis`:  Optional. A float, specifying the length of the "off" phase of the blink cycle, in milliseconds. Defaults to 500.
+    * `blinkEnabled`:  Optional. Boolean specified whether the blinking is currently turned on or off. Defaults to false.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L83-L87)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCustomBlink.cs)
 
 
 ---
