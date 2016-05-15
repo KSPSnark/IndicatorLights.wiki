@@ -99,7 +99,17 @@ drive an emissive.
 
 ---
 ## ModuleDockingCrossfeedIndicator
-A bi-state indicator that shows whether a docking port's fuel crossfeed is enabled or not.
+* **What it does:**
+    * A bi-state indicator that shows whether a docking port's fuel crossfeed is enabled or not.
+* **Things that use it:**
+    * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
+* **Requirements:**
+    * Must be on a part that has a ModuleDockingNode.
+* **Fields:**
+    * `crossfeedOnSource`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the docking port's fuel crossfeed is active. If omitted, defaults to `$DockingCrossfeedOn`.
+    * `crossfeedOffSource`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the docking port's fuel crossfeed is disabled. If omitted, defaults to `$DockingCrossfeedOff`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/dockingPorts/smallPort.cfg#L60-L62)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleDockingCrossfeedIndicator.cs)
 
 
 ---
