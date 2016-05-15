@@ -155,8 +155,17 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 ---
 ## ModuleReactionWheelIndicator
-Shows the status of a reaction wheel: its mode, whether it's turned on, whether it has electricity.
-
+* **What it does:**
+    * Shows the status of a reaction wheel: its mode, whether it's turned on, whether it has electricity.
+* **Things that use it:**
+    * [various reaction wheels](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/reaction%20wheels.png)
+* **Requirements:**
+    * Must be on a part that has a ModuleReactionWheel.
+* **Fields:**
+    * None (other than the common ModuleEmissiveController fields).
+    * This was one of the first modules implemented, so its behavior isn't customizable. It may be revisited in future to add customizable fields.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/reactionWheels/smallReactionWheel.cfg#L42-L45)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleReactionWheelIndicator.cs)
 
 
 ---
