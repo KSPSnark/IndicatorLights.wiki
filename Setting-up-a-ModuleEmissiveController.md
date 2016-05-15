@@ -122,3 +122,14 @@ Let's walk through how this works:
     * This module is the one that's actually controlling the emissive, so we set `emissiveName = light` (we use "light" because that's the name of the ModuleControllableEmissive we've added).
 
 Put it all together, and here's the [config for the part](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg)!
+
+**What if?**
+
+It's an interesting exercise to consider how we could easily make all sorts of custom changes to the light's behavior, just by tweaking the config a little.  Let's consider some alternate scenarios:
+
+* **What if I wanted the "off" color to be just "off", and not customizable via sliders?
+    1. Get rid of the ModuleCustomColoredEmissive whose `emissiveName = inactiveColorSource`.
+    1. In the places where the config previously referred to `inactiveColorSource`, just put [$Off](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#default-logical-color) instead. (Or [#000000](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#literal-color), if you prefer.)
+* **What if I wanted it to just blink all the time it's on, in a 100-millisecond on/off pattern, with no player customization?**
+    1. Get rid of the ModuleCustomBlink.
+    1. In the ModuleToggleLED, change `activeColor` so that instead of saying `ModuleCustomBlink`, it instead says [`blink(activeColorSource,100,inactiveColorSource,100)`](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#blinksource1-millis1-source2-millis2).
