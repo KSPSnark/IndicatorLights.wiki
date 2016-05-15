@@ -17,7 +17,7 @@ On/off indicator showing when a crew slot is occupied. Color indicates professio
 
 ---
 ## ModuleCrewIndicatorToggle
-TODO
+An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once.
 
 
 
@@ -43,7 +43,7 @@ An indicator that shows when a docking port's docking field is engaged.
 
 ---
 ## ModuleIndicatorToggle
-TODO
+A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
 
 
 ---
