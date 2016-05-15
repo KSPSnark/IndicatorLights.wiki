@@ -83,7 +83,18 @@ drive an emissive.
 
 ---
 ## ModuleCustomColoredEmissive
-A simple constant color, with editor UI that allows the player to pick the color via UI sliders.
+* **What it does:**
+    * A simple constant color, with editor UI that allows the player to pick the color via UI sliders.
+    * No in-flight UI; customization is in editor only.
+* **Things that use it:**
+    * [BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
+* **Usage notes:**
+    * If you have multiple ModuleCustomColoredEmissives on a part, the `label` field (see below) is a handy way to distinguish them in the UI so that the player can tell them apart.
+* **Fields:**
+    * `color`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the physical or logical color that it initially has, before the player tinkers with the sliders. Defaults to `$Off`.
+    * `label`:  Optional string. If provided, is used to "decorate" the labels on the sliders.
+* **[Example usage](/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L73-L81)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCustomColoredEmissive.cs)
 
 
 ---
