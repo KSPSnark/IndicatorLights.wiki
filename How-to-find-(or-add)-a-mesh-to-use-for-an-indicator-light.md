@@ -27,7 +27,7 @@ Here's an example of adding a mesh via ModuleManager config, from [IndicatorLigh
 If you're using Blender and Unity to create your own meshes, a few tips about what works well for indicator lights:
 
 * You must have an **emissive** shader for your mesh's material.
-** Note, *not* the "unlit" shader, such as the one used for the green LED on the stock Z100 battery. "Unlit" is different from "emissive".
+* Note, *not* the "unlit" shader, such as the one used for the green LED on the stock Z100 battery. "Unlit" is different from "emissive".
 * Recommended:  KSP/emissive/diffuse shader, *not* KSP/emissive/specular.
     * You may be tempted to use the specular, i.e. "my light is made of glossy material!"
     * However, what ends up happening is that the light gets a bright highlight from reflected light, with the result that the indicator light is hard to see when in sunlight.
