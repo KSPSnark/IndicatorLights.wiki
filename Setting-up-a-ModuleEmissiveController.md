@@ -85,7 +85,7 @@ In addition to the actual ModuleEmissiveController classes listed above, there a
 
 Let's take a look at a the BL-01 Indicator Light.  It has a fairly sophisticated set of behaviors, but they're built up from very simple components wired together in a specific way. Let's walk through the design process, starting with "here's what I want it to do."
 
-**The desired behavior:**
+#### The desired behavior
 
 1. I want an on/off lamp that the player can toggle, the same way they can turn regular lights on/off (i.e. with similar UI hooks and action groups).
 2. In the vehicle editor, I want the player to be able to customize the "on" color with RGB sliders.
@@ -94,7 +94,7 @@ Let's take a look at a the BL-01 Indicator Light.  It has a fairly sophisticated
 5. When the light is turned *on* via the main toggle, I want it to blink if blink mode is active. But when the light is turned *off*, it should just be off (regardless of whether blink mode is turned on or not).
 6. While the light is actively blinking, I want the two colors that it's alternating to be the "on" and "off" colors that the player customized.
 
-**The "circuit diagram":**
+#### The "circuit diagram"
 
 TODO: insert graphic here
 
@@ -123,11 +123,11 @@ Let's walk through how this works:
 
 Put it all together, and here's the [config for the part](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg)!
 
-**What if?**
+#### What if?
 
 It's an interesting exercise to consider how we could easily make all sorts of custom changes to the light's behavior, just by tweaking the config a little.  Let's consider some alternate scenarios:
 
-* **What if I wanted the "off" color to be just "off", and not customizable via sliders?
+* **What if I wanted the "off" color to be just "off", and not customizable via sliders?**
     1. Get rid of the ModuleCustomColoredEmissive whose `emissiveName = inactiveColorSource`.
     1. In the places where the config previously referred to `inactiveColorSource`, just put [$Off](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#default-logical-color) instead. (Or [#000000](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#literal-color), if you prefer.)
 * **What if I wanted it to just blink all the time it's on, in a 100-millisecond on/off pattern, with no player customization?**
