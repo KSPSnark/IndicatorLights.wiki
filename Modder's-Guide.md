@@ -4,10 +4,10 @@ All "lighting" in IndicatorLights involves manipulating the *emissive color* of 
 
 At minimum, for an IndicatorLight to work, there have to be three components in the system:
 
-* A **mesh** in the part's model, which has an emissive material.
+* A **[mesh](/KSPSnark/IndicatorLights/wiki/How-to-find-(or-add)-a-mesh-to-use-for-an-indicator-light)** in the part's model, which has an emissive material.
     * This might be a "native" piece of the part itself, or it could be an "extra" mesh added via ModuleManager config.
-* A **[ModuleControllableEmissive](/KSPSnark/IndicatorLights/blob/master/src/ModuleControllableEmissive.cs)**, which holds on to a reference to the mesh, and adjusts its emissive color when told to.
-* A **[ModuleEmissiveController](/KSPSnark/IndicatorLights/blob/master/src/ModuleEmissiveController.cs)**, which is the driver that tells the ModuleControllableEmissive what to do.
+* A **[ModuleControllableEmissive](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleControllableEmissive)**, which holds on to a reference to the mesh, and adjusts its emissive color when told to.
+* A **[ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController)**, which is the driver that tells the ModuleControllableEmissive what to do.
 
 ![diagram](https://github.com/KSPSnark/IndicatorLights/raw/master/diagrams/simpleDiagram.png)
 
