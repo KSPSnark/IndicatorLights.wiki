@@ -39,9 +39,9 @@ This is the simplest form of ColorSource; it just specifies the RGB components o
 
 A literal ColorSource has the form:
 
-**`#dddddd`**
+**`#xxxxxx`**
 
-...where the `d`'s are hexadecimal digits 0-9, A-F.  The first two digits are the red component, the next two are green, the last two are blue.  Some examples:
+...where the `x`'s are hexadecimal digits 0-9, A-F.  The first two digits are the red component, the next two are green, the last two are blue.  Some examples:
 
 * `#000000` - black
 * `#FF0000` - red
