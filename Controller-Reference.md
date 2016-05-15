@@ -25,7 +25,24 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 ---
 ## ModuleCrewIndicator
-On/off indicator showing when a crew slot is occupied. Color indicates profession of occupant.
+* **What it does:**
+    * On/off indicator showing when a crew slot is occupied.
+    * Color indicates profession of occupant.
+* **Things that use it:**
+    * [various crewable parts](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
+* **Requirements:**
+    * Must be on a part that has crew capacity.
+    * Indicates a particular slot, so multi-crew parts need multiple indicators.
+* **Usage notes:**
+    * Handy when used in conjunction with a [ModuleCrewIndicatorToggle](#modulecrewindicatortoggle) to activate/deactivate all indicators on the part at once.
+    * Off by default. [Player config setting](/KSPSnark/IndicatorLights/wiki/Player-Guide#configuration) is available to make it on by default.
+* **Fields:**
+    * `slot`:  Required. An integer indicating which crew slot the indicator is tracking, with 0 being the first slot.
+    * `toggleName`:  Optional. A string that references a toggle module (e.g. [ModuleCrewIndicatorToggle](#modulecrewindicatortoggle)) to control whether the crew indicator is on or off. If omitted, the indicator is always on.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1pod.cfg#L46-L50)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCrewIndicator.cs)
+
+
 
 
 ---
