@@ -73,3 +73,10 @@ Here's the list of controller types available as of pre-release v0.8.
 
 (Note that the above list is growing as IndicatorLights expands.  If you can't find the controller type that you need in this list, please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to ask about it! Feature requests are welcome.)
 
+### Helper modules
+
+In addition to the actual ModuleEmissiveController classes listed above, there are some utility "helper" modules which aren't actual controllers themselves, but are helpful when used in conjuction with certain controllers.  These include:
+
+* ModuleCrewIndicatorToggle
+* ModuleIndicatorToggle
+
