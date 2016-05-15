@@ -4,10 +4,23 @@ This is a comprehensive listing of all controller and helper modules supported b
 
 Please see [Setting up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController) for an overview of how to use them.
 
+Note that all controllers have `controllerName` and `emissiveName` properties (see discussion on the above-linked page), so those aren't listed here.
+
 ---
 
 ## ModuleConverterIndicator
-On/off indicator showing when a resource converter is active.
+* **What it does:**
+    * Simple on/off indicator showing when a resource converter is active.
+* **Things that use it:**
+    * [fuel cells](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/fuel%20cell.png)
+    * [ISRU](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/isru.png)
+* **Requirements:**
+    * Must be on a part that has at least one BaseConverter (e.g. ModuleResourceConverter) on it.
+* **Fields:**
+    * `converterName`:  Required. The converter which this module takes its control input from. Must exactly match the `ConverterName` property on the converter that it's tracking. (Needed because there may be more than one converter on the part, such as with the ISRU unit.)
+    * `activeColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the converter is active. If omitted, defaults to `$ToggleLED`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/fuelCells/FuelCellIndicator.cfg#L20-L24)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleConverterIndicator.cs)
 
 
 ---
