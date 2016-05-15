@@ -114,7 +114,19 @@ drive an emissive.
 
 ---
 ## ModuleDockingStateIndicator
-An indicator that shows when a docking port's docking field is engaged.
+* **What it does:**
+    * An indicator that shows when a docking port's docking field is engaged.
+    * It has three states: "ready", "acquire", and "disengage".
+* **Things that use it:**
+    * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
+* **Requirements:**
+    * Must be on a part that has a ModuleDockingNode.
+* **Fields:**
+    * `readyColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the docking port is either docked, or ready to dock (but no field engaged).
+    * `acquireColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the port's docking field has engaged.
+    * `disengageColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the port has undocked, but hasn't yet separated far enough to be dockable again.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/dockingPorts/smallPort.cfg#L69-L75)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleDockingStateIndicator.cs)
 
 
 ---
