@@ -34,7 +34,7 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
     * New parts
     * Enhancements to stock parts
     * Customizing IndicatorLights
-* **[Modder's Reference](/KSPSnark/IndicatorLights/wiki/Modder's-Reference):** The complete reference manual to IndicatorLights.
+* **[Modder's Guide](/KSPSnark/IndicatorLights/wiki/Modder's-Guide):** The complete reference manual to IndicatorLights.
     * How it works
     * All PartModule definitions
     * Examples of how to create custom behaviors
