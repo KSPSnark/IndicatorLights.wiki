@@ -9,7 +9,7 @@ At minimum, for an IndicatorLight to work, there have to be three components in 
 * A **[ModuleControllableEmissive](/KSPSnark/IndicatorLights/blob/master/src/ModuleControllableEmissive.cs)**, which holds on to a reference to the mesh, and adjusts its emissive color when told to.
 * A **[ModuleEmissiveController](/KSPSnark/IndicatorLights/blob/master/src/ModuleEmissiveController.cs)**, which is the driver that tells the ModuleControllableEmissive what to do.
 
-![diagram](http://i.imgur.com/wPfDzmi.png)
+![diagram](https://github.com/KSPSnark/IndicatorLights/raw/master/diagrams/simpleDiagram.png)
 
 ModuleEmissiveController is an abstract class which serves as the parent of a variety of specific controller types, which do different types of control.
 
@@ -29,9 +29,7 @@ The above diagram is just the simplest case. Actually, it's possible to get fanc
 
 ...This allows using config to set up a complex "circuit diagram" to wire together many controllers and emissives in a chain, which lets you build up arbitrarily complex behaviors:
 
-![diagram](http://i.imgur.com/R9tdeQU.png)
-
-In a later section of this page, we'll take a look at some of the "circuit diagrams" for the parts that come with IndicatorLights.
+![diagram](https://github.com/KSPSnark/IndicatorLights/raw/master/diagrams/complexDiagram.png)
 
 
 ## So how do I add indicator lights to a part and get the behavior that I want?
@@ -46,6 +44,4 @@ The following pages go into detail about just how to do the above steps, with ex
 
 * **[Finding or adding a mesh to use](/KSPSnark/IndicatorLights/wiki/How-to-find-(or-add)-a-mesh-to-use-for-an-indicator-light)**
 * **[Setting up a ModuleControllableEmissive](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleControllableEmissive)**
-* **[Setting up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController)**
-
-
+* **[Setting up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController)** (including how to chain together multiple controllers to achieve complex behaviors)
