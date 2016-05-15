@@ -28,7 +28,7 @@ Sometimes, you don't.  For example, you may have a controller whose output you w
 
 In that case, you wouldn't set `emissiveName` on this controller.  Only the controller at the "end of the line" that actually drives the emissive would set an emissiveName.
 
-See the example section at the end of this page to observe this principle in action.
+See the [example section](#case-study-connecting-controllers-to-get-complex-behaviors) at the end of this page to observe this principle in action.
 
 (Why it's important *not* to set emissiveName in this case: **You should never have two different controllers on the same part which both specify the same `emissiveName`.**  They'll both try to control the same object and will end up arm-wrestling over it, which is almost certainly not what you want.)
 
@@ -83,11 +83,42 @@ In addition to the actual ModuleEmissiveController classes listed above, there a
 ---
 ## Case study: Connecting controllers to get complex behaviors
 
-Let's take a look at a couple of the parts that come with IndicatorLights, to see how we can hook up a bunch of simple controllers to get the complex behavior that we want.
+Let's take a look at a the BL-01 Indicator Light.  It has a fairly sophisticated set of behaviors, but they're built up from very simple components wired together in a specific way. Let's walk through the design process, starting with "here's what I want it to do."
 
-### Example 1:  The BL-01 Indicator Light
-TODO
+**The desired behavior:**
 
+1. I want an on/off lamp that the player can toggle, the same way they can turn regular lights on/off (i.e. with similar UI hooks and action groups).
+2. In the vehicle editor, I want the player to be able to customize the "on" color with RGB sliders.
+3. Also in the vehicle editor, I want to be able to customize the "off" color, too.
+4. I want the light to be able to blink, with UI options that let the player customize the blinking.
+5. When the light is turned *on* via the main toggle, I want it to blink if blink mode is active. But when the light is turned *off*, it should just be off (regardless of whether blink mode is turned on or not).
+6. While the light is actively blinking, I want the two colors that it's alternating to be the "on" and "off" colors that the player customized.
 
-### Example 2:  Adding indicators to a docking port
-TODO
+**The "circuit diagram":**
+
+TODO: insert graphic here
+
+Let's walk through how this works:
+* We need two custom colors with UI sliders (behaviors #2 and #3).
+    * That's what [ModuleCustomColoredEmissive](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomcoloredemissive) does.
+    * So we'll add two of them (one for each customizable color).
+    * They're inputs to other controllers, not directly driving emissives themselves, so we don't set `emissiveName` on either one.
+    * However, the other controllers are going to need to tell them apart, so we need to set `controllerName` on each. Let's call one of them "activeColorSource", and the other one "inactiveColorSource".
+* We want to have a customizable blink action, with UI for the player to set it up (behavior #4).
+    * That's what [ModuleCustomBlink](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomblink) does, so we'll add one.
+    * We want its UI to show up *below* the color sliders in the UI, so we make sure to put it *after* the ModuleCustomColoredEmissives in the `.cfg` file.
+    * This module requires us to tell it "what are the two colors I should blink between?" In this case, we want those two colors to be the output of the two ModuleCustomColoredEmissives (behavior #6 in the list above).
+    * Therefore, we set its `onColor = activeColorSource` and `offColor = inactiveColorSource`.
+    * It's worth taking note of what we just did there: some magic just happened.  The `onColor` and `offColor` fields on ModuleCustomBlink are actually in [ColorSource syntax](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax).  We could have said "#FFFFFF" and "#000000" for these two fields if we wanted it to just blink between black and white, for example. However, by providing the *names* of the other modules, we created a ["reference" ColorSource](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#reference). That makes it use the output of the other modules as its own inputs.
+    * We don't want this module to directly drive the light. So we don't set an `emissiveName` on it.
+    * Why don't we want it to drive the light? Because of desired behavior #5.  If the ModuleCustomBlink were driving the light, the light would be blinking even when the main toggle is turned off, which is what we don't want. The main toggle is the ultimate authority, so it needs to be the one that's "in charge".
+    * We *are* going to be using the output of this control to drive another ... but since this is the *only* ModuleCustomBlink on this part, we can just refer to it by its class name and don't need to set a `controllerName` on it.
+* Finally, we come to the actual "main toggle" that the player uses to turn the light on an off (behavior #1).
+    * That's what [ModuleToggleLED](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduletoggleled) does, so we add one of those.
+    * We want the "Toggle LED" UI item to be at the *top* of the UI (above the sliders for customizing color), so we put this module first in the `.cfg` file, before any of the others.
+    * It needs two inputs: one for when it's on, one for when it's off.
+    * When it's on, we show the output from the blink module.  So we set `activeColor = ModuleCustomBlink`.
+    * When it's off, it shows whatever the custom "off" color is. So we set `inactiveColor = inactiveColorSource`.
+    * This module is the one that's actually controlling the emissive, so we set `emissiveName = light` (we use "light" because that's the name of the ModuleControllableEmissive we've added).
+
+Put it all together, and here's the [config for the part](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg)!
