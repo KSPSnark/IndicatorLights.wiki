@@ -77,6 +77,6 @@ Here's the list of controller types available as of pre-release v0.8.
 
 In addition to the actual ModuleEmissiveController classes listed above, there are some utility "helper" modules which aren't actual controllers themselves, but are helpful when used in conjuction with certain controllers.  These include:
 
-* [ModuleCrewIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicatortoggle)
-* [ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle)
+* **[ModuleCrewIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicatortoggle):** An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once.
+* **[ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle):** A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
 
