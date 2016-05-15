@@ -170,7 +170,19 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 ---
 ## ModuleResourceIndicator
-A color-coded indicator that shows how full a resource container is.
+* **What it does:**
+    * A color-coded indicator that shows how full a resource container is.
+* **Things that use it:**
+    * [batteries](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/batteries.png)
+* **Requirements:**
+    * Must be on a part that has resources.
+* **Fields:**
+    * `resourceName`:  Optional. A string that specifies which resource the indicator tracks. If omitted, will track the first resource on the part. (You only need to specify this in cases where more than one resource is present.)
+    * `highThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction above which the "full" color will be used. Defaults to 0.7.
+    * `lowThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource low" color will be used. Defaults to 0.3.
+    * `criticalThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource nearly empty" color will be used. Defaults to 0.03.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L32)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceIndicator.cs)
 
 
 ---
