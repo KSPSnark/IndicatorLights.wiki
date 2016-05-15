@@ -47,7 +47,7 @@ The only case where you actually *need* to specify a `controllerName` is if anot
 
 For example, if you consider the [config for the BL-01 indicator light](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg):
 
-* This part allows the user to customize the "on" color (which it uses a ModuleCustomColoredEmissive to do), and also to customize the "off" color (for which it uses another ModuleCustomColoredEmissive).
+* This part allows the user to customize the "on" color (which it uses a [ModuleCustomColoredEmissive](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomcoloredemissive) to do), and also to customize the "off" color (for which it uses another ModuleCustomColoredEmissive).
 * Neither of those controllers directly drives an emissive. Instead, they're used as input by other controllers.
 * Therefore, to tell them apart, they need to set `controllerName`.  One of them uses the name "activeColorSource", and the other uses the name "inactiveColorSource".
 
@@ -80,3 +80,14 @@ In addition to the actual ModuleEmissiveController classes listed above, there a
 * **[ModuleCrewIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicatortoggle):** An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once.
 * **[ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle):** A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
 
+---
+## Case study: Connecting controllers to get complex behaviors
+
+Let's take a look at a couple of the parts that come with IndicatorLights, to see how we can hook up a bunch of simple controllers to get the complex behavior that we want.
+
+### Example 1:  The BL-01 Indicator Light
+TODO
+
+
+### Example 2:  Adding indicators to a docking port
+TODO
