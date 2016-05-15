@@ -33,8 +33,27 @@ See the example section at the end of this page to observe this principle in act
 (Why it's important *not* to set emissiveName in this case: **You should never have two different controllers on the same part which both specify the same `emissiveName`.**  They'll both try to control the same object and will end up arm-wrestling over it, which is almost certainly not what you want.)
 
 
+### Setting `controllerName`
+
+The `controllerName` field on your controller uniquely identifies it, in the same way that the `emissiveName` uniquely identifies an emissive.  It's used by other controllers that want to use this controller as input.
+
+However, you don't always need to set it.
+
+First, you don't need to set it if no other controllers are using it for input. The most common case is if your controller is directly driving an emissive (i.e. you've set `emissiveName` on it). If nobody's trying to find you, then you don't need a name.
+
+Second, even if another controller *is* using this one for input, you don't *necessarily* need to specify a `controllerName`. The other controller can simply refer to this controller by its class (e.g. "ModuleToggleLED" or whatever), rather than requiring a unique name.
+
+The only case where you actually *need* to specify a `controllerName` is if another controller is using this one for input, ***and*** there is *more than one* controller of this type on the part. Then you need a `controllerName` in order to tell them apart.
+
+For example, if you consider the [config for the BL-01 indicator light](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg):
+
+* This part allows the user to customize the "on" color (which it uses a ModuleCustomColoredEmissive to do), and also to customize the "off" color (for which it uses another ModuleCustomColoredEmissive).
+* Neither of those controllers directly drives an emissive. Instead, they're used as input by other controllers.
+* Therefore, to tell them apart, they need to set `controllerName`.  One of them uses the name "activeColorSource", and the other uses the name "inactiveColorSource".
+
+
 ---
-### Choosing a controller type
+## Choosing a controller type
 
 IndicatorLights includes a variety of controllers to do all sorts of things. Decide what functionality you want, then pick the controller type that will let you do that.
 
