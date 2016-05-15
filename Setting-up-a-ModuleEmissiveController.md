@@ -91,7 +91,7 @@ Let's take a look at a the BL-01 Indicator Light.  It has a fairly sophisticated
 
 #### The "circuit diagram"
 
-![diagram](http://i.imgur.com/A2WhsWN.png)
+![diagram](/KSPSnark/IndicatorLights/master/diagrams/bl01diagram.png)
 
 Let's walk through how this works:
 * We need two custom colors with UI sliders (behaviors #2 and #3).
