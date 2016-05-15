@@ -30,7 +30,7 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
 ---
 ## Documentation
 
-* **[Player Guide](/KSPSnark/IndicatorLights/wiki/Player-Guide):** For playing KSP with IndicatorLights. Describes all current features.
+* **[Player's Guide](/KSPSnark/IndicatorLights/wiki/Player's-Guide):** For playing KSP with IndicatorLights. Describes all current features.
     * New parts
     * Enhancements to stock parts
     * Customizing IndicatorLights
