@@ -45,3 +45,14 @@ The following pages go into detail about just how to do the above steps, with ex
 * **[Finding or adding a mesh to use](/KSPSnark/IndicatorLights/wiki/How-to-find-(or-add)-a-mesh-to-use-for-an-indicator-light)**
 * **[Setting up a ModuleControllableEmissive](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleControllableEmissive)**
 * **[Setting up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController)** (including how to chain together multiple controllers to achieve complex behaviors)
+
+---
+## A note to plug-in authors
+
+My intended target audience in these pages, thus far, is modders who are *not* plug-in authors-- that is, who are simply using `.cfg` files to add or modify parts, rather than writing actual C# plug-in code to implement new controllers.
+
+So you won't currently find any information in this wiki about how to write a new controller.
+
+The main reason for this omission is that I've gotten a lot of interest from the former category of modder, and haven't heard anything from the latter, so I simply didn't bother to document the programmatic interface.
+
+If you're interested in writing plug-in code to work with IndicatorLights directly, please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to let me know!
