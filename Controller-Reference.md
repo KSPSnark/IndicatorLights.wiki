@@ -1,6 +1,6 @@
 ## What's this page?
 
-This is a comprehensive listing of all controller and helper modules supported by IndicatorLights.
+This is a comprehensive listing of all controller and helper modules supported by IndicatorLights, intended for modders.
 
 Please see [Setting up a ModuleEmissiveController](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleEmissiveController) for an overview of how to use them.
 
