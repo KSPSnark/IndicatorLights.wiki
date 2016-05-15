@@ -13,7 +13,7 @@ To wire a ModuleEmissiveController into your part, you do the following:
 ### Setting `emissiveName`
 IndicatorLights works by having a controller driving an emissive which drives a mesh:
 
-![diagram](http://i.imgur.com/wPfDzmi.png)
+![diagram](/KSPSnark/IndicatorLights/master/diagrams/simpleDiagram.png)
 
 The way IndicatorLights implements that arrow from "ModuleEmissiveController" to "ModuleControllableEmissive" is via the `emissiveName` property.  Every ModuleControllableEmissive has an `emissiveName`.  To point your controller at it, just set your *controller's* `emissiveName` to match the `emissive's` emissiveName.
 
