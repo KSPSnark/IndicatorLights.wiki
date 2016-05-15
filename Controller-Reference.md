@@ -187,4 +187,14 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 ---
 ## ModuleToggleLED
-An on/off toggle that the player can activate via right-click menu or action group.
+* **What it does:**
+    * An on/off toggle that the player can activate via right-click menu or action group.
+* **Things that use it:**
+    * [BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
+    * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
+* **Fields:**
+    * `activeColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned on.
+    * `inactiveColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned off.
+    * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L44-L58)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleToggleLED.cs)
