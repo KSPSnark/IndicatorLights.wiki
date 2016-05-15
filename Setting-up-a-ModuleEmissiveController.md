@@ -63,22 +63,17 @@ Here's the list of controller types available as of pre-release v0.8.
 
 * **[ModuleConverterIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleconverterindicator):** On/off indicator showing when a resource converter is active.
 * **[ModuleCrewIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicator):** On/off indicator showing when a crew slot is occupied. Color indicates profession of occupant.
+* **[ModuleCrewIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicatortoggle):** An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once. (Does not directly drive emissives itself.)
 * **[ModuleCustomBlink](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomblink):** Blinking animation with editor UI that allows the player to customize the behavior.
 * **[ModuleCustomColoredEmissive](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomcoloredemissive):** A simple constant color, with editor UI that allows the player to pick the color via UI sliders.
 * **[ModuleDockingCrossfeedIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduledockingcrossfeedindicator):** A bi-state indicator that shows whether a docking port's fuel crossfeed is enabled or not.
 * **[ModuleDockingStateIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduledockingstateindicator):**  An indicator that shows when a docking port's docking field is engaged.
+* **[ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle):** A general-purpose input toggle with UI and action groups, useful as a control input for other controllers. (Does not directly drive emissives itself.)
 * **[ModuleReactionWheelIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulereactionwheelindicator):** Shows the status of a reaction wheel: its mode, whether it's turned on, whether it has electricity.
 * **[ModuleResourceIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourceindicator):** A color-coded indicator that shows how full a resource container is.
 * **[ModuleToggleLED](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduletoggleled):** An on/off toggle that the player can activate via right-click menu or action group.
 
 (Note that the above list is growing as IndicatorLights expands.  If you can't find the controller type that you need in this list, please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to ask about it! Feature requests are welcome.)
-
-### Helper modules
-
-In addition to the actual ModuleEmissiveController classes listed above, there are some utility "helper" modules which aren't actual controllers themselves, but are helpful when used in conjuction with certain controllers.  These include:
-
-* **[ModuleCrewIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicatortoggle):** An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once.
-* **[ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle):** A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
 
 ---
 ## Case study: Connecting controllers to get complex behaviors
