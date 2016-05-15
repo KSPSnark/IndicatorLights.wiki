@@ -50,11 +50,10 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 * **What it does:**
     * An input toggle with UI and action groups. UI is available in-flight and in the editor.
     * Useful for toggling sets of crew indicators on/off at once.
-drive an emissive.
 * **Things that use it:**
     * [various crewable parts](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
 * **Usage notes:**
-    * This is a "special" controller that can *only* be used as a control input to other controllers; it can't actually activate/deactivate all indicators on the part at once.
+    * This is a "special" controller that can *only* be used as a control input to other controllers; it can't actually drive an emissive (it has no `emissiveName` property, unlike most controllers).
 * **Fields:**
     * `toggleName`:  Required. Identifies this toggle so that other controllers can reference it.
     * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
@@ -131,7 +130,27 @@ drive an emissive.
 
 ---
 ## ModuleIndicatorToggle
-A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
+* **What it does:**
+    * A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
+    * Names displayed in UI are customizable via fields.
+* **Things that use it:**
+    * Nothing that ships with IndicatorLights.
+    * It's included as a general-purpose tool for modders. It's handy due to its UI being customizable via fields in the `.cfg`.
+* **Usage notes:**
+    * This is a "special" controller that can *only* be used as a control input to other controllers; it can't actually drive an emissive (it has no `emissiveName` property, unlike most controllers).
+* **Fields:**
+    * `toggleName`:  Required. Identifies this toggle so that other controllers can reference it.
+    * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
+    * `guiActive`:  Optional. Indicates whether the UI is displayed in flight. Defaults to true.
+    * `guiActiveEditor`:  Optional. Indicates whether the UI is displayed in the editor. Defaults to true.
+    * `statusLabel`:  Optional. String to display in UI for current status of toggle. Defaults to "Status".
+    * `statusOn`:  Optional. String to display when the toggle is turned on. Defaults to "On".
+    * `statusOff`:  Optional. String to display when the toggle is turned off. Defaults to "Off".
+    * `toggleAction`:  Optional. Name of the the "toggle" action group. Defaults to "Toggle".
+    * `activateAction`:  Optional. Name of the "activate" action group. Defaults to "Activate".
+    * `deactivateAction`:  Optional. Name of the "deactivate" action group. Defaults to "Deactivate".
+* **Example usage:** None, but it's very similar to [ModuleCrewIndicatorToggle](#modulecrewindicatortoggle); see example there.
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleIndicatorToggle.cs)
 
 
 ---
