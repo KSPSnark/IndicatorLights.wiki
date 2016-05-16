@@ -125,6 +125,8 @@ It's an interesting exercise to consider how we could easily make all sorts of c
 * **What if I wanted the "off" color to be just "off", and not customizable via sliders?**
     1. Get rid of the ModuleCustomColoredEmissive whose `emissiveName = inactiveColorSource`.
     1. In the places where the config previously referred to `inactiveColorSource`, just put [$Off](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#default-logical-color) instead. (Or [#000000](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#literal-color), if you prefer.)
+* **What if I wanted it to *always* blink when the blink mode is turned on, even if the "main switch" is turned off?**
+    * Just swap the positions of the ModuleCustomBlink and the ModuleToggleLED in the circuit diagram above.
 * **What if I didn't want any blinking?**
     1. Get rid of the ModuleCustomBlink.
     1. On the ModuleToggleLED, change it to `activecolor = activeColorSource`.
