@@ -8,7 +8,8 @@ IndicatorLights is very much still under development.  Here's a sampling of some
 * Mining drill heat indicators.
 * Some sort of indicator for science instruments (e.g. do they have science stored, etc.)
 * A detailed status indicator for the Mobile Processing Lab.
-* More customization options for modders who want to incorporate IndicatorLights functionality into their parts.
+* More customization options for modders who want to incorporate IndicatorLights functionality into their parts, e.g. a general-purpose boolean toggle that works with any boolean field of any module.
+* Additional [functional ColorSource](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#functional) types.
 * Ability to have "place-anywhere" lights whose status is tied to some other player-specified part (e.g. "this light over *here* shows the status of that engine over *there*").
 * More complex indicators (e.g. panels of multiple lights)
 * More detailed error checking, logging, etc. to assist modders with debugging why-doesn't-this-config-work problems
