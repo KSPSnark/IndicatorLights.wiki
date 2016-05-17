@@ -28,7 +28,7 @@ The following types of ColorSource are supported:
 * [Literal colors](#literal-color) (e.g. "red")
 * [Default (logical) colors](#default-logical-color) (e.g. "off", or "resource full", or "scientist")
 * [Reference](#reference) (e.g. "whatever the current output is of controller X")
-* [Functional](#functional) (e.g. "a repeating blink between *\<some color source\>* and *\<some other color source\>*")
+* [Parameterized](#parameterized) (e.g. "a repeating blink between *\<some color source\>* and *\<some other color source\>*")
 
 The following sections describe the syntax for each of these types of ColorSource.
 
@@ -118,10 +118,10 @@ Note that you can only use the class name for a controller if it *doesn't* set a
 
 
 ---
-## Functional
+## Parameterized
 This is the most complex (but most flexible and powerful) type of ColorSource. It allows specifying some complex behaviors by using parameters. An important use case is the ability to set up animations with just a snippet of syntax, without requiring code.
 
-A functional ColorSource has the form:
+A parameterized ColorSource has the form:
 
 `functionName(param1,param2,param3,...)`
 
@@ -129,7 +129,7 @@ The number and type of parameters will depend on what the function is.
 
 Currently (as of pre-release v0.8), there is only one function supported, **`blink`**. However, additional functions will likely be added in the future.
 
-An important feature is that the parameters may themselves be ColorSource values (including functional ones).  This allows ColorSources to be *nested*, allowing you to set up quite complex behavior using the appropriate syntax.
+An important feature is that the parameters may themselves be ColorSource values (including parameterized ones).  This allows ColorSources to be *nested*, allowing you to set up quite complex behavior using the appropriate syntax.
 
 **Example**
 
@@ -145,12 +145,12 @@ From [IndicatorLights' config for the small docking port](/KSPSnark/IndicatorLig
 
 ...ModuleDockingStateIndicator is a tri-state controller that has three colors (ColorSources, really) for representing the current state of a docking port:  `readyColor` (nothing docked), `acquireColor` (docking field engaged, but docking not yet completed), and `disengageColor` (undocked, but not yet far enough apart to be ready to dock again).
 
-In this example, we see the use of several ColorSource types (default, reference, and functional):
+In this example, we see the use of several ColorSource types (default, reference, and parameterized):
 * `readyColor`:  "Use whatever the output color is of the ModuleToggleLED on this part."
 * `acquireColor`:  "Blink rapidly, 100 milliseconds on and 100 milliseconds off.  The 'on' color is whatever the ModuleDockingCrossfeedIndicator is emitting, and the 'off' color is totally dark."
 * `disengageColor`:  Same deal, but with different timing on the blink.
 
-Here's where we see the power of using functional ColorSources: the fact that this module uses blinking patterns when the docking field is engaging/disengaging is in the *part config*, rather than programmed into the source code-- which means it's completely customizable and easily changed.
+Here's where we see the power of using parameterized ColorSources: the fact that this module uses blinking patterns when the docking field is engaging/disengaging is in the *part config*, rather than programmed into the source code-- which means it's completely customizable and easily changed.
 
 A complete list of available functions appears below.
 
