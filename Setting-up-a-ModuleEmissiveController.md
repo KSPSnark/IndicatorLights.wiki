@@ -59,7 +59,7 @@ IndicatorLights includes a variety of controllers to do all sorts of things. Dec
 
 Note that most controllers are designed to be very simple, and just do one thing. This is quite deliberate: it's to maximize flexibility by allowing you to wire together multiple controllers in sequence, like Lego blocks, so that you can build complex behaviors out of simple pieces.  Therefore, it to achieve the desired effect, you may need to break down your desired functionality into its component pieces, choose various controllers to handle those pieces, and then wire them together appropriately.  See the complex design example section below to watch this process in action.
 
-Here's the list of controller types available as of pre-release v0.8.
+Here's the list of controller types available as of pre-release v0.9.
 
 * **[ModuleConverterIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleconverterindicator):** On/off indicator showing when a resource converter is active.
 * **[ModuleCrewIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicator):** On/off indicator showing when a crew slot is occupied. Color indicates profession of occupant.
