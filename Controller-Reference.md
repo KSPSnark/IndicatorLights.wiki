@@ -236,8 +236,8 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
     * [BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
     * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
 * **Fields:**
-    * `activeColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned on.
-    * `inactiveColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned off.
+    * `activeColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned on. If omitted, defaults to `$ToggleLED`.
+    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned off. If omitted, defaults to `$Off`.
     * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L44-L58)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleToggleLED.cs)
