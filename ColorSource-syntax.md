@@ -154,10 +154,39 @@ Here's where we see the power of using parameterized ColorSources: the fact that
 
 A complete list of available functions appears below.
 
-### `blink(source1, millis1, source2, millis2)`
-This is a simple on/off blinking animation.  It requires four parameters:
+### `blink`
+A simple on/off blinking animation.
 
+**`blink(source1, millis1, source2, millis2)`**
+
+**Parameters:**
 * **source1:** The color source to use when "on".
 * **millis1:** The number of milliseconds to spend in the "on" phase.
 * **source2:** The color source to use when "off".
 * **millis2:** The number of milliseconds to spend in the "off" phase.
+
+
+### `dim`
+A constant brightness reduction of an input source.
+
+**`dim(source, multiplier)`**
+
+**Parameters:**
+* **source:** The input source to which to apply the brightness filter.
+* **multiplier:** A floating-point number in the range [0,1] by which to multiply the input source's brightness.
+
+
+### `pulsate`
+An animation that smoothly ramps the brightness up and down between two levels.
+
+**`pulsate(source, millis, multiplier1, multiplier2)`**
+
+**`pulsate(source, millis, multiplier2)`**
+
+**Parameters:**
+* **source:** The color source to take as input.
+* **millis:** The duration of the pulsate cycle, in milliseconds.
+* **multiplier1:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle.
+* **multiplier2:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at the other end of the cycle.
+
+The 3-argument form of this color source will use a value of 1 for `multiplier1`.
