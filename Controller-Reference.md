@@ -178,7 +178,22 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 
 ---
-## ModuleResourceIndicator
+## ModuleResourceEnabledIndicator
+* **What it does:**
+    * A bi-state indicator that shows whether a resource container is enabled or not.
+* **Things that use it:**
+    * [batteries](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/batteries.png)
+* **Requirements:**
+    * Must be on a part that has resources.
+* **Fields:**
+    * `resourceName`:  Optional. A string that specifies which resource the indicator tracks. If omitted, will track the first resource on the part. (You only need to specify this in cases where more than one resource is present.)
+    * `enabledColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is enabled. If omitted, defaults to `$ToggleLED`.
+    * `disabledColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is disabled. If omitted, defaults to `$Off`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L33-L38)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceEnabledIndicator.cs)
+
+---
+## ModuleResourceLevelIndicator
 * **What it does:**
     * A color-coded indicator that shows how full a resource container is.
 * **Things that use it:**
@@ -187,12 +202,31 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
     * Must be on a part that has resources.
 * **Fields:**
     * `resourceName`:  Optional. A string that specifies which resource the indicator tracks. If omitted, will track the first resource on the part. (You only need to specify this in cases where more than one resource is present.)
+    * `highColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is nearly full. If omitted, defaults to `$HighResource`.
+    * `mediumColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is partially full (or, depending on your outlook on life, partially empty). If omitted, defaults to `$MediumResource`.
+    * `lowColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is mostly empty. If omitted, defaults to `$LowResource`.
+    * `criticalColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is almost completely empty. If omitted, defaults to `pulsate($LowResource, 1200, 0.6)`.
     * `highThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction above which the "full" color will be used. Defaults to 0.7.
     * `lowThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource low" color will be used. Defaults to 0.3.
     * `criticalThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource nearly empty" color will be used. Defaults to 0.03.
-* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L32)**
-* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceIndicator.cs)
+    * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is completely empty. If omitted, defaults to `$Off`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L31)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceLevelIndicator.cs)
 
+
+---
+## ModuleScienceExperimentIndicator
+* **What it does:**
+    * A bi-state indicator, showing whether a science instrument currently contains any data.
+* **Things that use it:**
+    * Science Jr. materials bay
+* **Requirements:**
+    * Must be on a part that has a ModuleScienceExperiment.
+* **Fields:**
+    * `dataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains science data. If omitted, defaults to `$CrewScientist`.
+    * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains no science data. If omitted, defaults to `$Off`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/scienceJr.cfg#L15-L20)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceExperimentIndicator.cs)
 
 ---
 ## ModuleToggleLED
