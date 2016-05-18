@@ -127,7 +127,10 @@ A parameterized ColorSource has the form:
 
 The number and type of parameters will depend on what the function is.
 
-Currently (as of pre-release v0.8), there is only one function supported, **`blink`**. However, additional functions will likely be added in the future.
+The following functions are currently supported (more may be added in the future):
+* [`blink`](#blink)
+* [`dim`](#dim)
+* [`pulsate`](#pulsate)
 
 An important feature is that the parameters may themselves be ColorSource values (including parameterized ones).  This allows ColorSources to be *nested*, allowing you to set up quite complex behavior using the appropriate syntax.
 
