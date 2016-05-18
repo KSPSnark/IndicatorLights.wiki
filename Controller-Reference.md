@@ -169,8 +169,10 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 * **Requirements:**
     * Must be on a part that has a ModuleReactionWheel.
 * **Fields:**
-    * None (other than the common ModuleEmissiveController fields).
-    * This was one of the first modules implemented, so its behavior isn't customizable. It may be revisited in future to add customizable fields.
+    * `normalColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the reaction wheel is operating in normal mode. If omitted, defaults to `$ReactionWheelNormal`.
+    * `pilotOnlyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the reaction wheel is operating in pilot-only mode. If omitted, defaults to `$ReactionWheelPilotOnly`.
+    * `sasOnlyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the reaction wheel is operating in SAS-only mode. If omitted, defaults to `$ReactionWheelSASOnly`.
+    * `problemColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the reaction wheel is broken. If omitted, defaults to `$ReactionWheelProblem`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/reactionWheels/smallReactionWheel.cfg#L42-L45)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleReactionWheelIndicator.cs)
 
