@@ -70,7 +70,9 @@ Here's the list of controller types available as of pre-release v0.8.
 * **[ModuleDockingStateIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduledockingstateindicator):**  An indicator that shows when a docking port's docking field is engaged.
 * **[ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle):** A general-purpose input toggle with UI and action groups, useful as a control input for other controllers. (Does not directly drive emissives itself.)
 * **[ModuleReactionWheelIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulereactionwheelindicator):** Shows the status of a reaction wheel: its mode, whether it's turned on, whether it has electricity.
-* **[ModuleResourceIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourceindicator):** A color-coded indicator that shows how full a resource container is.
+* **[ModuleResourceEnabledIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourceenabledindicator):** A bi-state indicator that shows whether a resource container is enabled.
+* **[ModuleResourceLevelIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourcelevelindicator):** A color-coded indicator that shows how full a resource container is.
+* **[ModuleScienceExperimentIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulescienceexperimentindicator):** A bi-state indicator that shows whether a science instrument contains data.
 * **[ModuleToggleLED](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduletoggleled):** An on/off toggle that the player can activate via right-click menu or action group.
 
 (Note that the above list is growing as IndicatorLights expands.  If you can't find the controller type that you need in this list, please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to ask about it! Feature requests are welcome.)
