@@ -48,7 +48,7 @@ The following pages go into detail about just how to do the above steps, with ex
 
 
 ---
-## Debugging
+## Debugging your config
 If you put together some config and get the syntax wrong (for example, invalid [ColorSource syntax](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax)), the mod has a debug feature to help you.
 
 There's a particular color pattern that means "ERROR". It's a continuous flashing pattern on a 1200-millisecond cycle that goes "red-green-blue-off, red-green-blue-off".  If you ever see that pattern, it means IndicatorLights is unhappy with something that it found in config.  If that happens, check the log file: you should find a warning message there, starting with "[IndicatorLights]", that should tell you exactly what the problem is.
