@@ -107,6 +107,10 @@ The large and small ISRU converters have status indicators to show operational s
 * Currently just a simple on/off indicator. In the future I may add some visualization of heat status.
 
 
+## Science instruments
+The [SC-9001 Science Jr.](http://wiki.kerbalspaceprogram.com/wiki/SC-9001_Science_Jr.) materials bay has a data animation.  When the instrument contains a science result, the colored lights inside will pulsate.
+
+
 ## Configuration
 I use color a *lot* in this mod, as a way of conveying information. My choice of colors may not be to everyone's liking, though.  Maybe you'd like all of them to be dimmer.  Maybe you have color-blindness issues and my choice of red-versus-green for status doesn't work well for you.
 
