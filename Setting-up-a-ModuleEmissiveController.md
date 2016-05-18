@@ -15,7 +15,7 @@ IndicatorLights works by having a controller driving an emissive which drives a 
 
 ![diagram](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/diagrams/simpleDiagram.png)
 
-The way IndicatorLights implements that arrow from "ModuleEmissiveController" to "ModuleControllableEmissive" is via the `emissiveName` property.  Every ModuleControllableEmissive has an `emissiveName`.  To point your controller at it, just set your *controller's* `emissiveName` to match the `emissive's` emissiveName.
+The way IndicatorLights implements that arrow from "ModuleEmissiveController" to "ModuleControllableEmissive" is via the `emissiveName` property.  Every ModuleControllableEmissive has an `emissiveName`.  To point your controller at it, just set your *controller's* `emissiveName` to match the *emissive's* `emissiveName`.
 
 Note that your controller will drive *all* emissives that have the same name.
 
