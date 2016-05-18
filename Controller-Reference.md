@@ -14,11 +14,13 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 * **Things that use it:**
     * [fuel cells](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/fuel%20cell.png)
     * [ISRU](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/isru.png)
+    * Science lab
 * **Requirements:**
     * Must be on a part that has at least one BaseConverter (e.g. ModuleResourceConverter) on it.
 * **Fields:**
     * `converterName`:  Required. The converter which this module takes its control input from. Must exactly match the `ConverterName` property on the converter that it's tracking. (Needed because there may be more than one converter on the part, such as with the ISRU unit.)
     * `activeColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the converter is active. If omitted, defaults to `$ToggleLED`.
+    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the converter is active. If omitted, defaults to `$Off`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/fuelCells/FuelCellIndicator.cfg#L20-L24)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleConverterIndicator.cs)
 
@@ -39,6 +41,11 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 * **Fields:**
     * `slot`:  Required. An integer indicating which crew slot the indicator is tracking, with 0 being the first slot.
     * `toggleName`:  Optional. A string that references a toggle module (e.g. [ModuleCrewIndicatorToggle](#modulecrewindicatortoggle)) to control whether the crew indicator is on or off. If omitted, the indicator is always on.
+    * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the crew slot is unoccupied. If omitted, defaults to `$Off`.
+    * `pilotColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a pilot occupies the slot. If omitted, defaults to `$CrewPilot`.
+    * `engineerColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when an engineer occupies the slot. If omitted, defaults to `$CrewEngineer`.
+    * `scientistColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a scientist occupies the slot. If omitted, defaults to `$CrewScientist`.
+    * `touristColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a tourist occupies the slot. If omitted, defaults to `$CrewTourist`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1pod.cfg#L46-L50)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCrewIndicator.cs)
 
