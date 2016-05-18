@@ -77,10 +77,15 @@ Various crew modules now have status indicators to show occupancy.  The followin
 * [Mk2 Lander Can](http://wiki.kerbalspaceprogram.com/wiki/Mk2_Lander_Can)
 * [Mk1-2 Command Pod](http://wiki.kerbalspaceprogram.com/wiki/Mk1-2_Command_Pod)
 * [PPD-12 Cupola Module](http://wiki.kerbalspaceprogram.com/wiki/PPD-12_Cupola_Module)
+* [Mk1 Cockpit](http://wiki.kerbalspaceprogram.com/wiki/Mk1_Cockpit)
 * [Mk2 Cockpit](http://wiki.kerbalspaceprogram.com/wiki/Mk2_Cockpit)
 * [PPD-10 Hitchhiker Storage Container](http://wiki.kerbalspaceprogram.com/wiki/PPD-10_Hitchhiker_Storage_Container)
 * [Mk1 Crew Cabin](http://wiki.kerbalspaceprogram.com/wiki/Mk1_Crew_Cabin)
 * [Mk2 Crew Cabin](http://wiki.kerbalspaceprogram.com/wiki/MK2_Crew_Cabin)
+* [Mobile Processing Lab MPL-LG-2](http://wiki.kerbalspaceprogram.com/wiki/Mobile_Processing_Lab_MPL-LG-2)
+    * This one's special; it has custom animations for the indicators.
+    * If you've got a non-scientist aboard, the indicator is dim and blinking. ("Hey, what's *that* doofus doing in here!")
+    * When the lab is researching, the indicators for any scientists aboard will pulsate brightly to show the activity.
 
 ![crew indicators](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
 
