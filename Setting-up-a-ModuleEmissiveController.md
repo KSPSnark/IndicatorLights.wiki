@@ -134,4 +134,4 @@ It's an interesting exercise to consider how we could easily make all sorts of c
     1. On the ModuleToggleLED, change it to `activecolor = activeColorSource`.
 * **What if I wanted it to just blink all the time it's on, in a 100-millisecond on/off pattern, with no player customization?**
     1. Get rid of the ModuleCustomBlink.
-    1. In the ModuleToggleLED, change `activeColor` so that instead of saying `ModuleCustomBlink`, it instead says [`blink(activeColorSource,100,inactiveColorSource,100)`](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#blinksource1-millis1-source2-millis2).
+    1. In the ModuleToggleLED, change `activeColor` so that instead of saying `ModuleCustomBlink`, it instead says [`blink(activeColorSource,100,inactiveColorSource,100)`](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax#blink).
