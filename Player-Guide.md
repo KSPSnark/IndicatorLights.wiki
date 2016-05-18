@@ -10,6 +10,8 @@
     * Easily remedied. Each stock part I've modified has its own `.cfg` file, located in the `Parts` subdirectory of the IndicatorLights folder. Just delete the `.cfg` file for the part you don't like, and its indicators will go away.
 * **Do the lights use any electricity?**
     * No, they don't consume any resources at all, and work fine without electricity.
+* **Why does this one light keep blinking red-green-blue-pause, red-green-blue-pause?**
+    * It means there's a bug in the mod's config file. That blinking pattern is a deliberate "error signal" intended to help modders debug problems with config.  Could be something that Snark (the IndicatorLights author) did wrong, or (if you're using some other mod which itself uses IndicatorLights) could be a bug in that mod's config. If you see this color pattern, there ought to be a warning message in the log file with very specific details about exactly what's wrong. Please find that message and let the mod author know what it is!
 
 ## New parts
 At the moment there's just one part, the BL-01 Indicator Light:
