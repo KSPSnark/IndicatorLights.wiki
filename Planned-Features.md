@@ -2,7 +2,8 @@ IndicatorLights is very much still under development.  Here's a sampling of some
 
 * More standalone lights, like the BL-01 Indicator Light, in various shapes and sizes.
 * A revisit to the styling on the models. I suck at modeling; the current models are a rudimentary first attempt.
-* A "phase" control for blinking lights, so you can (for example) have lights that blink in sequence rather than all in unison.
+* A "phase" control for blinking lights, so you can (for example) have lights that blink in sequence rather than all in unison.  Also, blinking that starts with a user (or other game) action, rather than being synchronized to absolute wall-clock time.
+* Blinking that speeds up appropriately when physics warp is on.
 * Crew indicators for all the crewable parts to which I haven't added them already.
 * A way of showing heat status for ISRU units (currently they're just a simple on/off indicator for the converters).
 * Mining drill heat indicators.
