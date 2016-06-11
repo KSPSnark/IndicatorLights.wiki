@@ -110,7 +110,24 @@ The large and small ISRU converters have status indicators to show operational s
 
 
 ## Science instruments
-The [SC-9001 Science Jr.](http://wiki.kerbalspaceprogram.com/wiki/SC-9001_Science_Jr.) materials bay has a data animation.  When the instrument contains a science result, the colored lights inside will pulsate.
+All science instruments have indicators to show their "science status".
+![science](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/science.png)
+
+There are three states for the indicators:  broadly speaking, **on** = "has science", **blinking** = "wants science", **off** = "never mind".
+
+* **Solid 'on'** means that the instrument currently is holding a science result. Color indicates value:
+    * Bright green = high value, i.e. fresh science you've never acquired before.
+    * Medium yellow = partial value, i.e. you've transmitted it before, but never physically recovered.
+    * Dim red = negligible value, i.e. you've previously recovered it.
+* **Blinking** means that the instrument is currently empty, but useful science is currently available and you may want to take a measurement.
+    * Bright, rapidly flashing green = high value (see above).
+    * Dim, intermittent yellow blinks = partial value (see above).
+    * Note that the blinking doesn't happen if you have this result aboard somewhere (see below).
+* **Off** means that the instrument is empty, and not immediately useful for anything, for example:
+    * if the value of taking a measurement now would be very low, since you've previously recovered it
+    * if you already have a copy of the current result somewhere on the ship, so you don't need another copy
+
+In addition to the above-described indicators, the [SC-9001 Science Jr.](http://wiki.kerbalspaceprogram.com/wiki/SC-9001_Science_Jr.) materials bay has a data animation.  When the instrument contains a science result, the colored lights inside will pulsate.
 
 
 ## Configuration
