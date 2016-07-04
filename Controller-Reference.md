@@ -215,18 +215,38 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 
 ---
-## ModuleScienceExperimentIndicator
+## ModuleScienceAvailabilityIndicator
 * **What it does:**
-    * A bi-state indicator, showing whether a science instrument currently contains any data.
+    * Shows that science is available to acquire in the current location.
+    * Two different colors available to show the "value" of the available science (see below).
+    * Is `$Off` (unlit) when there is no new science available, or if the vessel already has this science result stored somewhere.
 * **Things that use it:**
-    * Science Jr. materials bay
+    * All science instruments.
+* **Requirements:**
+    * Must be on a part that has a ModuleScienceExperiment.
+* **Fields:**
+    * `highValueColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when "high value" (i.e. never-before-acquired) science is available and not already stored on the vessel somewhere.
+    * `mediumValueColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when "medium value" (i.e. previously transmitted, but not physically recovered) science is available and not already stored on the vessel somewhere.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/goo.cfg#L58-L62)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceAvailabilityIndicator.cs)
+
+---
+## ModuleScienceDataIndicator
+* **What it does:**
+    * Uses color to display the data content of a science instrument.
+    * Four colors available for different states (see below).
+* **Things that use it:**
+    * All science instruments have a four-state LED on them.
+    * The Science Jr. materials bay has a two-state indicator to make the internal lights pulsate when data is present.
 * **Requirements:**
     * Must be on a part that has a ModuleScienceExperiment.
 * **Fields:**
     * `dataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains science data. If omitted, defaults to `$CrewScientist`.
     * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains no science data. If omitted, defaults to `$Off`.
-* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/scienceJr.cfg#L15-L20)**
-* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceExperimentIndicator.cs)
+    * `partialDataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains "partial" science data: i.e. when you've previously *transmitted* this science result, but have never physically recovered the result before. If not specified, will use `dataColor` in this state.
+    * `lowDataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains "nearly worthless" science data: i.e. when this result has been recovered before, so it's worth zero or close to zero. If not specified, will use `dataColor` in this state.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/goo.cfg#L49-L56)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceDataIndicator.cs)
 
 ---
 ## ModuleToggleLED
