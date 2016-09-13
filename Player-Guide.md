@@ -20,7 +20,7 @@ At the moment there's just one part, the BL-01 Indicator Light:
 
 It's a small, lightweight, radially attachable widget that you can put pretty much anywhere.  You can toggle it on/off via its right-click menu, or via action groups.
 
-The light supports two modes, "continuous" (the default) and "blinking". You can customize the blink period, and toggle blink mode via action groups.
+The light supports two modes, "continuous" (the default) and "blinking". You can customize the blink period, and toggle blink mode via action groups.  When blinking, you can set the "phase" of the light (useful if you have groups of lights that you want to [blink in sequence](https://player.vimeo.com/video/182176372) rather than in unison).
 
 It doesn't emit any actual "light" in the sense of "illuminate objects around it"; it just glows.  So you can't light up a scene with it, but you *can* use lots of them, because they're computationally cheap.
 
@@ -128,6 +128,20 @@ There are three states for the indicators:  broadly speaking, **on** = "has scie
     * if you already have a copy of the current result somewhere on the ship, so you don't need another copy
 
 In addition to the above-described indicators, the [SC-9001 Science Jr.](http://wiki.kerbalspaceprogram.com/wiki/SC-9001_Science_Jr.) materials bay has a data animation.  When the instrument contains a science result, the colored lights inside will pulsate.
+
+
+## Resource scanning
+The [surface scanner](http://wiki.kerbalspaceprogram.com/wiki/Surface_Scanning_Module) and [M700 orbital survey scanner](http://wiki.kerbalspaceprogram.com/wiki/M700_Survey_Scanner) are now equipped with indicator lights.
+![scanners](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
+
+* **Surface scanner:**
+    * Flashes bright green if it's ready to take a biome reading.
+    * If it's within range of the surface, glows with a color indicating ore abundance (none, low, medium, high).
+* **M700 orbital survey scanner:**
+    * Flashes bright green if it's ready to do a scan.
+    * Intermittent blink green if you're above a planet that needs scanning, but you can't scan right now because you're not in an appropriate orbit.
+    * Steady green glow if you've already scanned the current planet.
+    * Flashes bright red if it's unusable because you forgot to put on an antenna.  ;-)
 
 
 ## Configuration
