@@ -8,6 +8,20 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 ---
 
+## ModuleBiomeScannerIndicator
+* **What it does:**
+    * Indicates whether the current biome can be scanned or not.
+* **Things that use it:**
+    * [surface scanner](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
+* **Requirements:**
+    * Must be on a part that has a ModuleBiomeScanner on it.
+* **Fields:**
+    * `readyColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when it's ready to take a biome scan.
+    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when it's inactive (either the current biome has already been scanned, or else the scanner is not in a usable situation, such as not being within range of the surface). If omitted, defaults to `$Off`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/scanners/surfaceScanner.cfg#L50-L55)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleBiomeScannerIndicator.cs)
+
+---
 ## ModuleConverterIndicator
 * **What it does:**
     * Simple on/off indicator showing when a resource converter is active.
@@ -20,7 +34,7 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 * **Fields:**
     * `converterName`:  Required. The converter which this module takes its control input from. Must exactly match the `ConverterName` property on the converter that it's tracking. (Needed because there may be more than one converter on the part, such as with the ISRU unit.)
     * `activeColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the converter is active. If omitted, defaults to `$ToggleLED`.
-    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the converter is active. If omitted, defaults to `$Off`.
+    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the converter is inactive. If omitted, defaults to `$Off`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/fuelCells/FuelCellIndicator.cfg#L20-L24)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleConverterIndicator.cs)
 
@@ -48,7 +62,6 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
     * `touristColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a tourist occupies the slot. If omitted, defaults to `$CrewTourist`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1pod.cfg#L46-L50)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCrewIndicator.cs)
-
 
 
 
@@ -82,6 +95,7 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
     * `offColor`:  Required. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display during the "off" phase of the blink cycle.
     * `onMillis`:  Optional. A float, specifying the length of the "on" phase of the blink cycle, in milliseconds. Defaults to 500.
     * `offMillis`:  Optional. A float, specifying the length of the "off" phase of the blink cycle, in milliseconds. Defaults to 500.
+    * `phase`: Optional. A float, in the range 0 to 1 (defaults to 0), specifying the "phase" of the blink cycle. Useful for making lights that blink in sequence rather than unison.
     * `blinkEnabled`:  Optional. Boolean specified whether the blinking is currently turned on or off. Defaults to false.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L83-L87)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCustomBlink.cs)
@@ -161,6 +175,41 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
 
 
 ---
+## ModuleIndirectToggleIndicator
+* **What it does:**
+    * A bi-state indicator that sets its state based on another toggleable indicator module, which includes many of the modules listed here.  I won't list 'em all (it's everything that implements the [`IToggle` interface](/KSPSnark/IndicatorLights/blob/master/src/IToggle.cs)), but pretty much all of my controller modules for which it makes sense to interpret as an on/off toggle controller, support this feature. (For example, ResourceConverterIndicator supports IToggle; it's "on" when the converter is running).
+    * This is a useful utility module if you want to build a complex behavior where a control's output color is determined from multiple input modules.
+* **Things that use it:**
+    * Nothing (yet). Included to allow modders to do interesting things, and for my own future use.
+* **Requirements:**
+    * Must be on a part that has one of the `IToggle`-supporting emissive controllers on it.
+* **Fields:**
+    * `toggleName`:  Required. Specifies the source module to use for determining toggle input (must be a module that supports `IToggle`). Can be either a class name, or the target module's `controllerName`.
+    * `activeColor`:  Optional.  A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the source toggle is on.  If omitted, defaults to `$ToggleLED`.
+    * `inactiveColor`:  Optional.  A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the source toggle is off.  If omitted, defaults to `$Off`.
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleIndirectToggleIndicator.cs)
+
+
+---
+## ModuleOrbitalSurveyorIndicator
+* **What it does:**
+    * Shows the status of an orbital surveyor (e.g. can it take a scan or not).
+    * Includes a warning indicator if no antenna is available (required for taking a scan).
+* **Things that use it:**
+    * [M700 orbital survey scanner](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
+* **Requirements:**
+    * Must be pon a part that has a ModuleOrbitalSurveyor.
+* **Fields:**
+    * `alreadyScannedColor`:  Required.  A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the current celestial body has already been scanned.
+    * `potentialScanColor`:  Required.  A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when there's a "potential" scan (i.e. we're in the SoI of a scannable body that hasn't been scanned yet, but we're not in a valid orbit around that body).
+    * `readyScanColor`:  Required:  A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the scanner is "ready", i.e. can take a scan right now.
+    * `unusableColor`:  Required.  A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the scanner is unusable (for example, because there is no antenna available).
+    * `requireTerrain`:  Optional boolean.   When set to true, the indicator will only light up when the body whose SoI it's in has terrain. (Examples of bodies that don't:  the sun; gas giants such as Jool.)  If omitted, defaults to true.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/scanners/surveyScanner.cfg#L31-L38)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleOrbitalSurveyorIndicator.cs)
+
+
+---
 ## ModuleReactionWheelIndicator
 * **What it does:**
     * Shows the status of a reaction wheel: its mode, whether it's turned on, whether it has electricity.
@@ -212,6 +261,27 @@ Note that all controllers have `controllerName` and `emissiveName` properties (s
     * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is completely empty. If omitted, defaults to `$Off`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L31)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceLevelIndicator.cs)
+
+
+---
+## ModuleResourceScannerIndicator
+* **What it does:**
+    * Indicates the relative degree of resource concentration found by the scanner:  none, low, medium, high.
+* **Things that use it:**
+    * [surface scanner](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
+* **Requirements:**
+    * Must be on a part that has a ModuleResourceScanner on it.
+* **Fields:**
+    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the scanner is inactive (i.e. can't scan right now). If omitted, defaults to `$Off`.
+    * `unavailable`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when resource content is zero (or nearly so). If omitted, defaults to `inactiveColor`, i.e. treat "unavailable" the same as "inactive".
+    * `lowResourceColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when resource content is "low".  If omitted, defaults to `$LowResource`.
+    * `mediumResourceColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when resource content is "medium".  If omitted, defaults to `$MediumResource`.
+    * `highResourceColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when resource content is "high".  If omitted, defaults to `$HighResource`.
+    * `unavailableResourceThreshold`:  Optional. A floating-point number specifying the resource abundance below which we treat it as zero.  If omitted, defaults to 0.001 (i.e. 0.1% concentration).
+    * `lowResourceThreshold`:  Optional. A floating-point number specifying the resource abundance threshold between "low" and "medium". If omitted, defaults to 0.025 (i.e. 2.5% abundance), which not coincidentally happens to be the threshold below which the small ore drill doesn't work.
+    * `highResourceThreshold`:  Optional. A floating-point number specifying the resource abundance threshold between "medium" and "high". If omitted, defaults to 0.05 (i.e. 5% abundance).
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/scanners/surfaceScanner.cfg#L44-L46)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceScannerIndicator.cs)
 
 
 ---
