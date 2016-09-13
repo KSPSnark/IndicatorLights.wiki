@@ -49,7 +49,8 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
 ![reaction wheels](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/reaction%20wheels.png)
 ![docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png) ![crew indicators](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
 ![ISRU](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/isru.png)
-
+![science instruments](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/science.png)
+![scanning](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
 
 ---
 #### A note of thanks
