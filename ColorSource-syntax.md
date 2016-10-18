@@ -208,5 +208,5 @@ An animation that generates a random on/off flicker, like old-style modem lights
 * **source1:** The color source to use when the flicker is in the "on" phase.
 * **source2:** The color source to use when the flicker is in the "off" phase.
 * **period:** Time constant, in milliseconds, that controls the speed it flickers on average.
-* **bias:** A floating point number in the range (-1, 1) that controls what percentage of the time the flicker is "on" versus "off".  When it's zero (the default), on/off is 50/50. At 1, the light is on all the time; at -1, it's off all the time.  Defaults to 0 in the 4-argument form of this color source.
+* **bias:** A floating point number in the range (-1, 1) that controls what percentage of the time the flicker is "on" versus "off".  When it's zero (the default), on/off is 50/50. At 1, the light is on all the time; at -1, it's off all the time.  Defaults to 0 in the 3-argument form of this color source.
 * **seed:** An integer that controls the pseudorandom flicker. Useful if you want a set of emissives on a part that flicker independently rather than in unison. Defaults to 0 in the 3- and 4-argument forms of this color source.
