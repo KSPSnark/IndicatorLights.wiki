@@ -160,7 +160,7 @@ Here's where we see the power of using parameterized ColorSources: the fact that
 A complete list of available functions appears below.
 
 ### `blink`
-A simple on/off blinking animation.
+A simple on/off blinking animation. [Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L50).
 
 **`blink(source1, millis1, source2, millis2)`**
 
@@ -172,7 +172,7 @@ A simple on/off blinking animation.
 
 
 ### `dim`
-A constant brightness adjustment of an input source.
+A constant brightness adjustment of an input source. [Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/scienceLab.cfg#L92-L93).
 
 **`dim(source, multiplier)`**
 
@@ -182,7 +182,7 @@ A constant brightness adjustment of an input source.
 
 
 ### `pulsate`
-An animation that smoothly ramps the brightness up and down between two levels.
+An animation that smoothly ramps the brightness up and down between two levels. [Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/scienceLab.cfg#L83).
 
 **`pulsate(source, millis, multiplier1, multiplier2)`**
 
@@ -196,7 +196,7 @@ An animation that smoothly ramps the brightness up and down between two levels.
 
 
 ### `random`
-An animation that generates a random on/off flicker, like old-style modem lights.
+An animation that generates a random on/off flicker, like old-style modem lights. [Example usage](/KSPSnark/IndicatorLights/blob/master/examples/RandomLights.cfg#L68-L93).
 
 **`random(source1, source2, period, bias, seed)`**
 
