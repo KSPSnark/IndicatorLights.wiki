@@ -132,6 +132,7 @@ The following functions are currently supported (more may be added in the future
 * [`blink`](#blink)
 * [`dim`](#dim)
 * [`pulsate`](#pulsate)
+* [`random`](#random)
 
 An important feature is that the parameters may themselves be ColorSource values (including parameterized ones).  This allows ColorSources to be *nested*, allowing you to set up quite complex behavior using the appropriate syntax.
 
@@ -171,13 +172,13 @@ A simple on/off blinking animation.
 
 
 ### `dim`
-A constant brightness reduction of an input source.
+A constant brightness adjustment of an input source.
 
 **`dim(source, multiplier)`**
 
 **Parameters:**
 * **source:** The input source to which to apply the brightness filter.
-* **multiplier:** A floating-point number in the range [0,1] by which to multiply the input source's brightness.
+* **multiplier:** A floating-point number by which to multiply the input source's brightness. A value in the range [0, 1] will reduce the brightness, though actually you can *increase* brightness by using a number greater than 1.
 
 
 ### `pulsate`
@@ -190,7 +191,22 @@ An animation that smoothly ramps the brightness up and down between two levels.
 **Parameters:**
 * **source:** The color source to take as input.
 * **millis:** The duration of the pulsate cycle, in milliseconds.
-* **multiplier1:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle.
+* **multiplier1:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle. Defaults to 1 in the 3-argument form of this color source.
 * **multiplier2:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at the other end of the cycle.
 
-The 3-argument form of this color source will use a value of 1 for `multiplier1`.
+
+### `random`
+An animation that generates a random on/off flicker, like old-style modem lights.
+
+**`random(source1, source2, period, bias, seed)`**
+
+**`random(source1, source2, period, bias)`**
+
+**`random(source1, source2, period)`**
+
+**Parameters:**
+* **source1:** The color source to use when the flicker is in the "on" phase.
+* **source2:** The color source to use when the flicker is in the "off" phase.
+* **period:** Time constant, in milliseconds, that controls the speed it flickers on average.
+* **bias:** A floating point number in the range (-1, 1) that controls what percentage of the time the flicker is "on" versus "off".  When it's zero (the default), on/off is 50/50. At 1, the light is on all the time; at -1, it's off all the time.  Defaults to 0 in the 4-argument form of this color source.
+* **seed:** An integer that controls the pseudorandom flicker. Useful if you want a set of emissives on a part that flicker independently rather than in unison. Defaults to 0 in the 3- and 4-argument forms of this color source.
