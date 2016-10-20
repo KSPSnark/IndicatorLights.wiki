@@ -144,6 +144,16 @@ The [surface scanner](http://wiki.kerbalspaceprogram.com/wiki/Surface_Scanning_M
     * Flashes bright red if it's unusable because you forgot to put on an antenna.  ;-)
 
 
+## Antennas
+All antennas have indicators that light up when they're transmitting science data.
+
+![antennas](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/antennas.png)
+
+* When transmitting, they have a random "flicker", similar to old-style modem lights.
+* Speed of flicker is tied to data transmission speed of the antenna.
+* When not transmitting, the light is off. (So the illustrative screenshot above, with all antennas lit up at once, is normally not what you'd see in-game!)
+
+
 ## Configuration
 I use color a *lot* in this mod, as a way of conveying information. My choice of colors may not be to everyone's liking, though.  Maybe you'd like all of them to be dimmer.  Maybe you have color-blindness issues and my choice of red-versus-green for status doesn't work well for you.
 
