@@ -51,7 +51,7 @@ Please note that IndicatorLights is currently in **pre-release**.  In practical 
 ![ISRU](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/isru.png)
 ![science instruments](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/science.png)
 ![scanning](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
-![antennas](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/antennas.png)
+![antennas](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/antennas.png) ![antenna](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/data%20transmission.gif)
 
 ---
 #### A note of thanks
