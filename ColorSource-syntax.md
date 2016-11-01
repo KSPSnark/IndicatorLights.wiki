@@ -131,6 +131,8 @@ The number and type of parameters will depend on what the function is.
 The following functions are currently supported (more may be added in the future):
 * [`blink`](#blink)
 * [`dim`](#dim)
+* [`if`](#if)
+* [`lerp`](#lerp)
 * [`pulsate`](#pulsate)
 * [`random`](#random)
 
@@ -164,11 +166,14 @@ A simple on/off blinking animation. [Example usage](/KSPSnark/IndicatorLights/bl
 
 **`blink(source1, millis1, source2, millis2)`**
 
+**`blink(source1, millis1, source2, millis2, phase)`**
+
 **Parameters:**
 * **source1:** The color source to use when "on".
 * **millis1:** The number of milliseconds to spend in the "on" phase.
 * **source2:** The color source to use when "off".
 * **millis2:** The number of milliseconds to spend in the "off" phase.
+* **phase:** A floating-point number representing the number of cycle intervals that the pattern is shifted in time. Can be any number, but usually expressed in the range [0,1]. Positive number = pattern shifted earlier in time. Defaults to 0 in the 4-argument form of this color source.
 
 
 ### `dim`
@@ -181,18 +186,49 @@ A constant brightness adjustment of an input source. [Example usage](/KSPSnark/I
 * **multiplier:** A floating-point number by which to multiply the input source's brightness. A value in the range [0, 1] will reduce the brightness, though actually you can *increase* brightness by using a number greater than 1.
 
 
+### `if`
+A two-state source that uses a toggle input to select which of two input color sources to display.
+
+**`if(input, onSource)`**
+
+**`if(input, onSource, offSource)`**
+
+**Parameters:**
+* **input:** Identifies the toggle that controls the color source. Must be in toggle syntax.
+* **onSource:** The color source to display when the input toggle state is `true`.
+* **offSource:** The color source to display when the input toggle state is `false`. Defaults to off (black) in the 2-argument form of this color source.
+
+
+### `lerp`
+Linearly interpolates between two color sources, based on the value of an input scalar.  When the input scalar is at value1, returns the color of source1.  When the input scalar is at value2, returns the color of source2. When the input scalar is between value1 and value2, then returns a color appropriately interpolated between the two input color sources.
+
+**`lerp(input, source1, source2)`** *(suitable when input scalar is in the range [0,1])*
+
+**`lerp(input, source1, value1, source2, value2)`**
+
+**Parameters:**
+* **input:** Identifies the scalar input that controls the interpolation.  Must be in scalar syntax.
+* **source1:** Color source ID of the first color source.
+* **value1:** Input value at-or-below which to return the first color source's color. Defaults to 0 in the 3-argument form of this color source.
+* **source2:** Color source ID of the second color source.
+* **value2:** Input value at-or-above which to return the second color source's color. Defaults to 1 in the 3-argument form of this color source.
+
+
 ### `pulsate`
 An animation that smoothly ramps the brightness up and down between two levels. [Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/scienceLab.cfg#L83).
 
+**`pulsate(source, millis, multiplier1)`**
+
 **`pulsate(source, millis, multiplier1, multiplier2)`**
 
-**`pulsate(source, millis, multiplier2)`**
+**`pulsate(source, millis, multiplier1, multiplier2, phase)`**
 
 **Parameters:**
 * **source:** The color source to take as input.
 * **millis:** The duration of the pulsate cycle, in milliseconds.
-* **multiplier1:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle. Defaults to 1 in the 3-argument form of this color source.
-* **multiplier2:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at the other end of the cycle.
+* **multiplier1:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle.
+* **multiplier2:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at the other end of the cycle.  Defaults to 1 in the 3-argument form of this color source.
+* **phase:** A floating-point number representing the number of cycle intervals that the pattern is shifted in time. Can be any number, but usually expressed in the range [0,1]. Positive number = pattern shifted earlier in time. Defaults to 0 in the 3- and 4-argument forms of this color source.
 
 
 ### `random`
