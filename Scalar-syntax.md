@@ -2,7 +2,13 @@
 
 In IndicatorLights, a "scalar" is a type of object that exposes a single floating-point numeric value, which may change dynamically at run time. This can be used to control the behavior of [color sources](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) on the ship.
 
-IndicatorLights provides a variety of scalar syntax options to allow achieving various complex effects.
+IndicatorLights provides a variety of scalar syntax options to allow achieving various complex effects. This page describes the syntax of scalar parameters and provides some examples.
+
+Please see the [IndicatorLights syntax overview](/KSPSnark/IndicatorLights/wiki/IndicatorLights-syntax-overview) for a high-level summary of the syntax language, a discussion of the various other types of syntax available besides scalars, and debugging tips.
+
+Note that scalars, like all IndicatorLights syntax, can be nested to form complex expressions.  For example:
+
+`average(scale(input1, 3), -offset(input2, 1), range(input3, 0, 1))`
 
 ### Where's the code?
 See [Scalars.cs](/KSPSnark/IndicatorLights/blob/master/src/Scalars.cs) for the source code in IndicatorLights that handles the parsing of scalars.
@@ -58,6 +64,113 @@ The number and type of parameters will depend on what the function is.
 The following functions are currently supported (more may be added in the future):
 * **Linear transforms:** [`scale`](#scale), [`offset`](#offset)
 * **Range constraints:** [`range`](#range), [`gt`](#gt), [`lt`](#lt)
-* **Aggregation of multiple inputs:** [`maximmum`](#maximum), [`minimum`](#minimum), [`average`](#average)
+* **Aggregation of multiple inputs:** [`maximum`](#maximum), [`minimum`](#minimum), [`average`](#average)
 * **Data type conversion:** [`scalar`](#scalar)
 
+### `scale`
+This does a linear transform of a scalar: multiplying it by a constant, and optionally adding another constant.
+
+**`scale(input, multiplier)`**
+
+**`scale(input, multiplier, offset)`**
+
+**Parameters:**
+* **input:** A scalar value to transform.
+* **multiplier:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) by which to multiply the input.
+* **offset:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) to add to the input, after multiplying. Defaults to zero in the 2-parameter form of this this scalar expression.
+
+**Example:** `scale(foo, 2, 1)` means "take the value of foo, multiply by 2, and then add 1".
+
+
+### `offset`
+This does a linear transform of a scalar by adding a constant to it.
+
+**`offset(input, amount)`**
+
+**Parameters:**
+* **input:** A scalar value to transform.
+* **amount:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) to add to the input.
+
+**Example:** `offset(foo, -1)` means "take the value of foo and subtract 1".
+
+
+### `range`
+This constrains an input scalar value to fall between the specified maximum and minimum values.
+
+**`range(input, minimum, maximum)`**
+
+**Parameters:**
+* **input:** A scalar value to transform.
+* **minimum:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) representing the lowest allowable output. If the input is lower than the minimum, use the minimum.
+* **maximum:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) representing the highest allowable output. If the input is higher than the maximum, use the maximum.
+
+**Example:** `range(foo, 0, 1)` means "take the value of foo, but if it's lower than 0, use 0; and if it's higher than 1, use 1".
+
+
+### `gt`
+"gt" for "greater than".  This constrains an input scalar value to be at least equal to the specified amount.
+
+**`gt(input, minimum)`**
+
+**Parameters:**
+* **input:** A scalar value to transform.
+* **minimum:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) representing the lowest allowable output. If the input is lower than the minimum, use the minimum.
+
+**Example:** `gt(foo, 0)` means "take the value of foo, or 0, whichever is higher".
+
+
+### `lt`
+"lt" for "less than".  This constrains an input scalar value to be at most equal to the specified amount.
+
+**`lt(input, maximum)`**
+
+**Parameters:**
+* **input:** A scalar value to transform.
+* **maximum:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) representing the highest allowable output. If the input is higher than the maximum, use the maximum.
+
+**Example:** `gt(foo, 1)` means "take the value of foo, or 1, whichever is lower".
+
+
+### `maximum`
+Combines two or more input scalar values into a single scalar result, taking the maximum of the inputs.
+
+**`maximum(input1, input2, ...)`**
+
+**Parameters:**
+* Each input parameter is a scalar expression.
+* The output value of this expression will equal the maximum value of any of the inputs.
+
+**Example:** `maximum(a, b, c)` means "take the value a, b, or c, whichever is highest".
+
+### `minimum`
+Combines two or more input scalar values into a single scalar result, taking the minimum of the inputs.
+
+**`minimum(input1, input2, ...)`**
+
+**Parameters:**
+* Each input parameter is a scalar expression.
+* The output value of this expression will equal the minimum value of any of the inputs.
+
+**Example:** `minimum(a, b, c)` means "take the value a, b, or c, whichever is lowest".
+
+### `average`
+Combines two or more input scalar values into a single scalar result, taking the average of the inputs.
+
+**`minimum(input1, input2, ...)`**
+
+**Parameters:**
+* Each input parameter is a scalar expression.
+* The output value of this expression will equal the average of all the inputs.
+
+**Example:** `average(a, b, c)` means "take the average of a's value, b's value, and c's value".
+
+### `scalar`
+Converts a [toggle expression](/KSPSnark/IndicatorLights/wiki/Toggle-syntax) into a scalar one.
+
+**`scalar(toggle)`**
+
+**Parameters:**
+* **toggle:** A toggle expression to convert to a scalar.
+* The output value of this expression will be 1 when the toggle is true, 0 when the toggle is false.
+
+**Example:** `scalar(ModuleToggleLED)` will be 1 when the light is turned on, 0 when the light is turned off.
