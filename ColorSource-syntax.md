@@ -6,6 +6,8 @@ It's a string value, written in a syntax that defines where to get the color fro
 
 This page describes the syntax of ColorSource parameters and provides some examples.
 
+Please see the [IndicatorLights syntax overview](/KSPSnark/IndicatorLights/wiki/IndicatorLights-syntax-overview) for a high-level summary of the syntax language, and a discussion of the various other types of syntax available besides color sources.
+
 ### Background: Why is this needed?
 
 A common concept in IndicatorLights is the idea of a "source" for a color:  some "thing" that has an output color that can then be used to perform some task, such as set the color of an emissive.
