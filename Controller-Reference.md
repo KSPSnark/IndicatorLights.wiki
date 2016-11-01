@@ -54,7 +54,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **What it does:**
     * On/off indicator showing when a crew slot is occupied.
     * Color indicates profession of occupant.
-    * Implements `IToggle` (showing whether crew slot is occupied).
+    * Supports `IToggle` (showing whether crew slot is occupied).
 * **Things that use it:**
     * [various crewable parts](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
 * **Requirements:**
@@ -81,7 +81,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **What it does:**
     * An input toggle with UI and action groups. UI is available in-flight and in the editor.
     * Useful for toggling sets of crew indicators on/off at once.
-    * Implements `IToggle` (shows whether the toggle is turned on or off).
+    * Supports `IToggle` (shows whether the toggle is turned on or off).
 * **Things that use it:**
     * [various crewable parts](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/crew.png)
 * **Usage notes:**
@@ -98,7 +98,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * Blinking animation with UI and action groups.
     * Editor UI allows player to select the blink timing.
     * Blinking on/off toggle UI is available in-flight and in editor.
-    * Implements `IToggle` (returns the current phase of the blink animation).
+    * Supports `IToggle` (returns the current phase of the blink animation).
 * **Things that use it:**
     * [BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
 * **Usage notes:**
@@ -134,7 +134,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleDataTransmitterIndicator
 * ** What it does:**
     * Shows whether an antenna is currently transmitting science.
-    * Implements `IToggle` (true when transmission is taking place).
+    * Supports `IToggle` (true when transmission is taking place).
 * **Things that use it:**
     * [all stock antennas](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/antennas.png)
 * **Requirements:**
@@ -150,7 +150,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleDockingCrossfeedIndicator
 * **What it does:**
     * A bi-state indicator that shows whether a docking port's fuel crossfeed is enabled or not.
-    * Implements `IToggle` (indicates whether crossfeed is enabled).
+    * Supports `IToggle` (indicates whether crossfeed is enabled).
 * **Things that use it:**
     * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
 * **Requirements:**
@@ -167,7 +167,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **What it does:**
     * An indicator that shows when a docking port's docking field is engaged.
     * It has three states: "ready", "acquire", and "disengage".
-    * Implements `IToggle` (indicates when the docking is acquiring or disengaging).
+    * Supports `IToggle` (indicates when the docking is acquiring or disengaging).
 * **Things that use it:**
     * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
 * **Requirements:**
@@ -185,7 +185,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **What it does:**
     * A general-purpose input toggle with UI and action groups, useful as a control input for other controllers.
     * Names displayed in UI are customizable via fields.
-    * Implements `IToggle` (exposes the toggle state).
+    * Supports `IToggle` (exposes the toggle state).
 * **Things that use it:**
     * Nothing that ships with IndicatorLights.
     * It's included as a general-purpose tool for modders. It's handy due to its UI being customizable via fields in the `.cfg`.
@@ -229,8 +229,8 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleReactionWheelIndicator
 * **What it does:**
     * Shows the status of a reaction wheel: its mode, whether it's turned on.
-    * Implements `IScalar` (indicates torque authority, in the range [0,1]).
-    * Implements `IToggle` (true when the wheel is enabled).
+    * Supports `IScalar` (indicates torque authority, in the range [0,1]).
+    * Supports `IToggle` (true when the wheel is enabled).
 * **Things that use it:**
     * [various reaction wheels](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/reaction%20wheels.png)
 * **Requirements:**
@@ -248,7 +248,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleResourceEnabledIndicator
 * **What it does:**
     * A bi-state indicator that shows whether a resource container is enabled or not.
-    * Implements `IToggle` (true when resource is enabled).
+    * Supports `IToggle` (true when resource is enabled).
 * **Things that use it:**
     * [batteries](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/batteries.png)
 * **Requirements:**
@@ -264,8 +264,8 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleResourceLevelIndicator
 * **What it does:**
     * A color-coded indicator that shows how full a resource container is.
-    * Implements `IScalar` (value is the fraction of resource present, in the range [0,1]).
-    * Implements `IToggle` (true when any amount of resource is present).
+    * Supports `IScalar` (value is the fraction of resource present, in the range [0,1]).
+    * Supports `IToggle` (true when any amount of resource is present).
 * **Things that use it:**
     * [batteries](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/batteries.png)
 * **Requirements:**
@@ -288,8 +288,8 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleResourceScannerIndicator
 * **What it does:**
     * Indicates the relative degree of resource concentration found by the scanner:  none, low, medium, high.
-    * Implements `IScalar` (provides the resource abundance, or 0 when scanning isn't currently possible).
-    * Implements `IToggle` (true when scanning is possible and any resource is detectable).
+    * Supports `IScalar` (provides the resource abundance, or 0 when scanning isn't currently possible).
+    * Supports `IToggle` (true when scanning is possible and any resource is detectable).
 * **Things that use it:**
     * [surface scanner](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/scanning.png)
 * **Requirements:**
@@ -313,8 +313,8 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * Shows that science is available to acquire in the current location.
     * Two different colors available to show the "value" of the available science (see below).
     * Is `$Off` (unlit) when there is no new science available, or if the vessel already has this science result stored somewhere.
-    * Implements `IScalar` (gets the value of obtainable science, in the range [0,1]).
-    * Implements `IToggle` (true if science is available).
+    * Supports `IScalar` (gets the value of obtainable science, in the range [0,1]).
+    * Supports `IToggle` (true if science is available).
 * **Things that use it:**
     * All science instruments.
 * **Requirements:**
@@ -330,8 +330,8 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **What it does:**
     * Uses color to display the data content of a science instrument.
     * Four colors available for different states (see below).
-    * Implements `IScalar` (gives the value of science contained, in the range [0,1]).
-    * Implements `IToggle` (true when any science is contained).
+    * Supports `IScalar` (gives the value of science contained, in the range [0,1]).
+    * Supports `IToggle` (true when any science is contained).
 * **Things that use it:**
     * All science instruments have a four-state LED on them.
     * The Science Jr. materials bay has a two-state indicator to make the internal lights pulsate when data is present.
@@ -349,7 +349,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 ## ModuleToggleLED
 * **What it does:**
     * An on/off toggle that the player can activate via right-click menu or action group.
-    * Implements `IToggle` (exposes toggle status).
+    * Supports `IToggle` (exposes toggle status).
 * **Things that use it:**
     * [BL-01 Indicator Light](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/blinkenlight.png)
     * [various docking ports](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/docking%20ports.png)
