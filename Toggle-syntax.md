@@ -4,7 +4,7 @@ In IndicatorLights, a "toggle" is a type of object that exposes a single boolean
 
 IndicatorLights provides a variety of toggle syntax options to allow achieving various complex effects. This page describes the syntax of toggle parameters and provides some examples.
 
-Please see the [IndicatorLights syntax overview](/KSPSnark/IndicatorLights/wiki/IndicatorLights-syntax-overview) for a high-level summary of the syntax language, a discussion of the various other types of syntax available besides scalars, and debugging tips.
+Please see the [IndicatorLights syntax overview](/KSPSnark/IndicatorLights/wiki/IndicatorLights-syntax-overview) for a high-level summary of the syntax language, a discussion of the various other types of syntax available besides toggles, and debugging tips.
 
 Note that toggles, like all IndicatorLights syntax, can be nested to form complex expressions.  For example:
 
