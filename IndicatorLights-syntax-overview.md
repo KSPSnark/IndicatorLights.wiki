@@ -19,7 +19,7 @@ Here's what it looks like in action (taken from the [science lab config](/KSPSna
         touristColor = blink(dim($CrewTourist, 0.6), 150, $Off, 650)
     }
 
-...those fields `pilotColor`, `engineerColor`, `scientistColor`, and `touristColor` are all examples of IndicatorLights syntax.
+...those fields `toggleName`, `pilotColor`, `engineerColor`, `scientistColor`, and `touristColor` are all examples of IndicatorLights syntax.
 
 
 ## What are the types of syntax?
