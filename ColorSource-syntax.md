@@ -172,10 +172,10 @@ A simple on/off blinking animation. [Example usage](/KSPSnark/IndicatorLights/bl
 
 **Parameters:**
 * **source1:** The color source to use when "on".
-* **millis1:** The number of milliseconds to spend in the "on" phase.
+* **millis1:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). The number of milliseconds to spend in the "on" phase.
 * **source2:** The color source to use when "off".
-* **millis2:** The number of milliseconds to spend in the "off" phase.
-* **phase:** A floating-point number representing the number of cycle intervals that the pattern is shifted in time. Can be any number, but usually expressed in the range [0,1]. Positive number = pattern shifted earlier in time. Defaults to 0 in the 4-argument form of this color source.
+* **millis2:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). The number of milliseconds to spend in the "off" phase.
+* **phase:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). A floating-point number representing the number of cycle intervals that the pattern is shifted in time. Can be any number, but usually expressed in the range [0,1]. Positive number = pattern shifted earlier in time. Defaults to 0 in the 4-argument form of this color source.
 
 
 ### `dim`
@@ -184,8 +184,8 @@ A constant brightness adjustment of an input source. [Example usage](/KSPSnark/I
 **`dim(source, multiplier)`**
 
 **Parameters:**
-* **source:** The input source to which to apply the brightness filter.
-* **multiplier:** A floating-point number by which to multiply the input source's brightness. A value in the range [0, 1] will reduce the brightness, though actually you can *increase* brightness by using a number greater than 1.
+* **source:** The input color source to which to apply the brightness filter.
+* **multiplier:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). A floating-point number by which to multiply the input source's brightness. A value in the range [0, 1] will reduce the brightness, though actually you can *increase* brightness by using a number greater than 1.
 
 
 ### `if`
@@ -211,9 +211,9 @@ Linearly interpolates between two color sources, based on the value of an input 
 **Parameters:**
 * **input:** Identifies the scalar input that controls the interpolation.  Must be in scalar syntax.
 * **source1:** Color source ID of the first color source.
-* **value1:** Input value at-or-below which to return the first color source's color. Defaults to 0 in the 3-argument form of this color source.
+* **value1:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). Input value at-or-below which to return the first color source's color. Defaults to 0 in the 3-argument form of this color source.
 * **source2:** Color source ID of the second color source.
-* **value2:** Input value at-or-above which to return the second color source's color. Defaults to 1 in the 3-argument form of this color source.
+* **value2:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). Input value at-or-above which to return the second color source's color. Defaults to 1 in the 3-argument form of this color source.
 
 
 ### `pulsate`
@@ -227,10 +227,10 @@ An animation that smoothly ramps the brightness up and down between two levels. 
 
 **Parameters:**
 * **source:** The color source to take as input.
-* **millis:** The duration of the pulsate cycle, in milliseconds.
-* **multiplier1:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle.
-* **multiplier2:** A floating-point number in the range [0,1] that multiplies `source`'s brightness at the other end of the cycle.  Defaults to 1 in the 3-argument form of this color source.
-* **phase:** A floating-point number representing the number of cycle intervals that the pattern is shifted in time. Can be any number, but usually expressed in the range [0,1]. Positive number = pattern shifted earlier in time. Defaults to 0 in the 3- and 4-argument forms of this color source.
+* **millis:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). The duration of the pulsate cycle, in milliseconds.
+* **multiplier1:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). A floating-point number in the range [0,1] that multiplies `source`'s brightness at one end of the cycle.
+* **multiplier2:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). A floating-point number in the range [0,1] that multiplies `source`'s brightness at the other end of the cycle.  Defaults to 1 in the 3-argument form of this color source.
+* **phase:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). A floating-point number representing the number of cycle intervals that the pattern is shifted in time. Can be any number, but usually expressed in the range [0,1]. Positive number = pattern shifted earlier in time. Defaults to 0 in the 3- and 4-argument forms of this color source.
 
 
 ### `random`
@@ -245,6 +245,6 @@ An animation that generates a random on/off flicker, like old-style modem lights
 **Parameters:**
 * **source1:** The color source to use when the flicker is in the "on" phase.
 * **source2:** The color source to use when the flicker is in the "off" phase.
-* **period:** Time constant, in milliseconds, that controls the speed it flickers on average.
-* **bias:** A floating point number in the range (-1, 1) that controls what percentage of the time the flicker is "on" versus "off".  When it's zero (the default), on/off is 50/50. At 1, the light is on all the time; at -1, it's off all the time.  Defaults to 0 in the 3-argument form of this color source.
-* **seed:** An integer that controls the pseudorandom flicker. Useful if you want a set of emissives on a part that flicker independently rather than in unison. Defaults to 0 in the 3- and 4-argument forms of this color source.
+* **period:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). Time constant, in milliseconds, that controls the speed it flickers on average.
+* **bias:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). A floating point number in the range (-1, 1) that controls what percentage of the time the flicker is "on" versus "off".  When it's zero (the default), on/off is 50/50. At 1, the light is on all the time; at -1, it's off all the time.  Defaults to 0 in the 3-argument form of this color source.
+* **seed:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). An integer that controls the pseudorandom flicker. Useful if you want a set of emissives on a part that flicker independently rather than in unison. Defaults to 0 in the 3- and 4-argument forms of this color source.
