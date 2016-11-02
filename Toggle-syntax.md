@@ -24,7 +24,7 @@ The following types of togglesyntax are supported:
 The following sections describe the syntax for each of these types of toggle.
 
 ### Special modifier:  The `!` operator
-You can use a ! sign as a prefix on any legitimate togle syntax. This is a convenient syntactic shorthand meaning "take the logical NOT of".
+You can use a ! sign as a prefix on any legitimate toggle syntax. This is a convenient syntactic shorthand meaning "take the logical NOT of".
 
 Thus, for example, if "foo" evaluates as a legitimate toggle reference, then "!foo" would be legal syntax meaning "the opposite of whatever foo's toggle output value is."
 
