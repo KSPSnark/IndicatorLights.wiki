@@ -14,7 +14,7 @@ Note that statics, like all IndicatorLights syntax, can be nested to form comple
 
 `between(subtract(multiply(sqrt(static(dataRate)), 1.1), 2.3), -0.4, 0.5))`
 
-...this means "take the square root of the value of the static field `dataRate`, multiply by 1.1, then subtract from 2.3; then use that value, unless it's less than -0.4 (in which case use that), or unless it's greater than 0.5 (in which case use that)."
+...this means "take the square root of the value of the static field `dataRate`, multiply by 1.1, then subtract 2.3; then use that value, unless it's less than -0.4 (in which case use that), or unless it's greater than 0.5 (in which case use that)."
 
 ### Where's the code?
 See [Statics.cs](/KSPSnark/IndicatorLights/blob/master/src/Statics.cs) for the source code in IndicatorLights that handles the parsing of statics.
