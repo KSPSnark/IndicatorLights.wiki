@@ -196,7 +196,7 @@ A two-state source that uses a toggle input to select which of two input color s
 **`if(input, onSource, offSource)`**
 
 **Parameters:**
-* **input:** Identifies the toggle that controls the color source. Must be in toggle syntax.
+* **input:** Identifies the toggle that controls the color source. Must be in [toggle syntax](/KSPSnark/IndicatorLights/wiki/Toggle-syntax).
 * **onSource:** The color source to display when the input toggle state is `true`.
 * **offSource:** The color source to display when the input toggle state is `false`. Defaults to off (black) in the 2-argument form of this color source.
 
@@ -209,7 +209,7 @@ Linearly interpolates between two color sources, based on the value of an input 
 **`lerp(input, source1, value1, source2, value2)`**
 
 **Parameters:**
-* **input:** Identifies the scalar input that controls the interpolation.  Must be in scalar syntax.
+* **input:** Identifies the scalar input that controls the interpolation.  Must be in [scalar syntax](/KSPSnark/IndicatorLights/wiki/Scalar-syntax).
 * **source1:** Color source ID of the first color source.
 * **value1:** [Static expression](/KSPSnark/IndicatorLights/wiki/Static-syntax). Input value at-or-below which to return the first color source's color. Defaults to 0 in the 3-argument form of this color source.
 * **source2:** Color source ID of the second color source.
