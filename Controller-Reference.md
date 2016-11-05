@@ -326,6 +326,10 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `unavailableResourceThreshold`:  Optional. A floating-point number specifying the resource abundance below which we treat it as zero.  If omitted, defaults to 0.001 (i.e. 0.1% concentration).
     * `lowResourceThreshold`:  Optional. A floating-point number specifying the resource abundance threshold between "low" and "medium". If omitted, defaults to 0.025 (i.e. 2.5% abundance), which not coincidentally happens to be the threshold below which the small ore drill doesn't work.
     * `highResourceThreshold`:  Optional. A floating-point number specifying the resource abundance threshold between "medium" and "high". If omitted, defaults to 0.05 (i.e. 5% abundance).
+* **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
+    * `unavailableResourceThreshold` (see above)
+    * `lowResourceThreshold` (see above)
+    * `highResourceThreshold` (see above)
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/scanners/surfaceScanner.cfg#L44-L46)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceScannerIndicator.cs)
 
