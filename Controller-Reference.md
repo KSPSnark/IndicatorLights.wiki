@@ -15,7 +15,6 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 
 
 ---
-
 ## ModuleBiomeScannerIndicator
 * **What it does:**
     * Indicates whether the current biome can be scanned or not.
@@ -29,6 +28,22 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when it's inactive (either the current biome has already been scanned, or else the scanner is not in a usable situation, such as not being within range of the surface). If omitted, defaults to `$Off`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/scanners/surfaceScanner.cfg#L50-L55)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleBiomeScannerIndicator.cs)
+
+
+---
+## ModuleBooleanIndicator
+* **What it does:**
+    * Displays one of two colors, depending on whether an arbitrary toggle control is true or false.
+    * Supports `IToggle` (indicates the state of the source toggle).
+* **Things that use it:**
+    * Nothing, currently. However, see below for link to sample config.
+* **Fields:**
+    * `input`:  Required. A [toggle string](/KSPSnark/IndicatorLights/wiki/Toggle-syntax) specifying the toggle that controls which color is displayed.
+    * `activeColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input toggle is true. If omitted, defaults to `$ToggleLED`.
+    * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input toggle is false. If omitted, defaults to `$Off`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/examples/MultipleResourceIndicator.cfg#L134-L144)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleBooleanIndicator.cs)
+
 
 ---
 ## ModuleConverterIndicator
