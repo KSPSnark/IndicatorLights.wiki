@@ -128,7 +128,7 @@ This constrains an input scalar value to fall between the specified maximum and 
 * **input:** A scalar value to transform.
 * **maximum:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) representing the highest allowable output. If the input is higher than the maximum, use the maximum.
 
-**Example:** `gt(foo, 1)` means "take the value of foo, or 1, whichever is lower".
+**Example:** `lt(foo, 1)` means "take the value of foo, or 1, whichever is lower".
 
 
 ### `maximum`
