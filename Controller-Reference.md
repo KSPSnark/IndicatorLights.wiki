@@ -299,6 +299,10 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `lowThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource low" color will be used. Defaults to 0.3.
     * `criticalThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource nearly empty" color will be used. Defaults to 0.03.
     * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is completely empty. If omitted, defaults to `$Off`.
+* **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
+    * `highThreshold` (see above)
+    * `mediumThreshold` (see above)
+    * `criticalThreshold` (see above)
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L31)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceLevelIndicator.cs)
 
