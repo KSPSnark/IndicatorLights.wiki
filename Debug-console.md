@@ -107,7 +107,7 @@ Shows detailed information about the specified controller on the specified part.
     lowValueColor: $Off
     mediumValueColor: blink(dim($MediumScience, 0.9), 150, $Off, 1050)
     highValueColor: blink($HighScience, 200, $Off, 200)
-    To temporarily override a field: /il part  1 controller 1 set <name> <value>
+    To temporarily override a field: /il part 1 controller 1 set <name> <value>
 
 ...Hmm, that last bit about overriding a field sounds interesting!  Let's see what we can do with that.
 
