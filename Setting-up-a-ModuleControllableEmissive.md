@@ -96,6 +96,9 @@ For an example of this design in action, see the [Clamp-O-Tron Sr. docking port 
 * Both of those ModuleControllableEmissives have ***the same*** `emissiveName = indicator`.
 * That accomplishes what we want, because any ModuleEmissiveController that we later set up (see below) to point at the emissive named `indicator` will automatically drive *every* ModuleControllableEmissive with that name.
 
+---
+## Help! It's not working! How do I debug this?
+The [IndicatorLights debug console](/KSPSnark/IndicatorLights/wiki/Debug-console) can help understand in-game what's going on with your config. It lets you display all the ModuleControllableEmissives for a part, and what mesh each one is pointing at. It also lets you display all the meshes on a part, so you know what name to use in your ModuleControllableEmissive.
 
 ---
 ## What next?
