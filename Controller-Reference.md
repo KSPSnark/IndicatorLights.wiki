@@ -102,8 +102,9 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **Usage notes:**
     * This is a "special" controller that can *only* be used as a control input to other controllers; it can't actually drive an emissive (it has no `emissiveName` property, unlike most controllers).
 * **Fields:**
-    * `toggleName`:  Required. Identifies this toggle so that other controllers can reference it.
+    * `toggleName`:  Required. Identifies this toggle so that other controllers can [reference](/KSPSnark/IndicatorLights/wiki/Toggle-syntax) it.
     * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
+    * `uiToggle`:  Optional. A [UI_Scene](http://docuwiki-kspapi.rhcloud.com/#/classes/UI_Scene) value that controls where the toggle's UI is visible. Allowed values: None, Editor, Flight, All. If omitted, defaults to All.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1pod.cfg#L41-L44)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCrewIndicatorToggle.cs)
 
