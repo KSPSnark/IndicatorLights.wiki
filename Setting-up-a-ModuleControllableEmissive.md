@@ -8,6 +8,7 @@ A ModuleControllableEmissive has just two properties which you must set, in orde
 
 * **`target`:** The name of the mesh (or meshes) whose colors this module will set.
     * This name has to exactly match the name of the mesh on the part. See notes below.
+    * If you don't know the name of the mesh, the [IndicatorLights debug console](/KSPSnark/IndicatorLights/wiki/Debug-console) can help you with this in-game.
     * If there are multiple meshes with the same name, by default this will drive **all** of them.
     * However, if there are multiple meshes with the same name and you want to drive only *some* of them, there's a way to do that; see below.
 * **`emissiveName`:** A unique identifier for this emissive, which controllers will use to reference it.
