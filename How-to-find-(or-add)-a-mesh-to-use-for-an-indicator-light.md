@@ -40,6 +40,8 @@ Note that you're not limited to just one mesh for indicator lights on a part.  Y
 
 The ModuleControllableEmissive guide, coming up next, goes into detail about how to wire up multiple meshes.
 
+### Help! I'm making a part and I don't know what mesh name to use in the config!
+The [IndicatorLights debug console command](/KSPSnark/IndicatorLights/wiki/Debug-console) can help you.  It lets you examine, in-game, what the names of all the meshes on your part are, so you can use the appropriate string in your config.
 
 ### What next?
 After you've got your mesh ready, you'll want to [set up a ModuleControllableEmissive](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleControllableEmissive) to point at it.
