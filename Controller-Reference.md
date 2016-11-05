@@ -335,6 +335,33 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 
 
 ---
+## ModuleScalarIndicator
+* **What it does:**
+    * Displays one of several colors, depending the value of an arbitrary scalar input is true or false.
+    * Supports `IScalar` (indicates the value of the scalar input).
+* **Things that use it:**
+    * Nothing, currently. However, see below for link to sample config.
+* **Fields:**
+    * `input`:  Required. A [scalar string](/KSPSnark/IndicatorLights/wiki/Scalar-syntax) specifying the scalar that controls which color is displayed.
+    * `highColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input value is "high". If omitted, defaults to `$HighResource`.
+    * `mediumColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input value is "medium". If omitted, defaults to `$MediumResource`.
+    * `lowColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input value is "low". If omitted, defaults to `$LowResource`.
+    * `criticalColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input value is "very low". If omitted, defaults to `lowColor` (meaning that "low is low" and there's no separate display for "very" low).
+    * `absentColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the input value is effectively zero. If omitted, defaults to `$Off`.
+    * `highThreshold`:  Optional. Specifies the input value above which the "high" color will be used. Defaults to 0.7.
+    * `lowThreshold`:  Optional. Specifies the input value below which the "low" color will be used. Defaults to 0.3.
+    * `criticalThreshold`:  Optional. Specifies the input value below which the "critical" color will be used. Defaults to 0.03.
+    * `epsilon`:  Optional. Specifies the input value at or below which the "absent" color will be used. Defaults to 0.
+* **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
+    * `highThreshold` (see above)
+    * `lowThreshold` (see above)
+    * `criticalThreshold` (see above)
+    * `epsilon` (see above)
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/examples/MultipleResourceIndicator.cfg#L120-L132)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScalarIndicator.cs)
+
+
+---
 ## ModuleScienceAvailabilityIndicator
 * **What it does:**
     * Shows that science is available to acquire in the current location.
