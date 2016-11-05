@@ -44,3 +44,10 @@ Each of these four different types has its own specific syntax.  For detailed do
 * **[Scalar syntax](/KSPSnark/IndicatorLights/wiki/Scalar-syntax)**
 * **[Static syntax](/KSPSnark/IndicatorLights/wiki/Static-syntax)**
 * **[Toggle syntax](/KSPSnark/IndicatorLights/wiki/Toggle-syntax)**
+
+## How can I debug this?
+The extreme flexibility of IndicatorLights syntax lets you achieve a wide variety of visual effects... but the complexity can make it tricky to fine-tune exactly the appearance you want, or to figure out what's going wrong if it looks different from what you expected.
+
+Wouldn't it be nice if there were a tool where you could just type in some syntax, and immediately see it on-screen so that you can judge the results and tweak it as needed?
+
+Fortunately, there is!  Please see the [IndicatorLights debug console](/KSPSnark/IndicatorLights/wiki/Debug-console) documentation.
