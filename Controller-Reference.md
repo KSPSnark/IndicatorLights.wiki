@@ -374,10 +374,28 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **Requirements:**
     * Must be on a part that has a ModuleScienceExperiment.
 * **Fields:**
+    * `experimentID`:  Optional. Specifies the experiment to which this indicator applies. If omitted, will just use the first ModuleScienceExperiment found on the part. (Specifying this field is usually not necessary, since most parts will only have one science experiment on them. However, if you have a single part that allows multiple science experiments, you can use this field to specify which one the indicator pertains to.)
     * `highValueColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when "high value" (i.e. never-before-acquired) science is available and not already stored on the vessel somewhere.
     * `mediumValueColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when "medium value" (i.e. previously transmitted, but not physically recovered) science is available and not already stored on the vessel somewhere.
+    * `lowValueColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when "low value" (i.e. close to zero, such as previously recovered) science is available and not already stored on the vessel somewhere.
+    * `highScienceThreshold`:  Optional.  Specifies the fractional value (in the range 0-1) above which science value should be considered "high". Defaults to 0.7 if not specified.
+    * `lowScienceThreshold`:  Optional.  Specifies the fractional value (in the range 0-1) below which science value should be considered "low". Defaults to 0.15 if not specified.
+* **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
+    * `highScienceThreshold` (see above)
+    * `lowScienceThreshold` (see above)
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/goo.cfg#L58-L62)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceAvailabilityIndicator.cs)
+
+
+---
+## ModuleScienceContainerIndicator
+* **What it does:**
+    * Works exactly the same and has exactly the same fields as ModuleScienceDataIndicator (see below), except for the following differences:
+    * Works with ModuleScienceContainer instead of ModuleScienceExperiment
+    * Has no `experimentID` field (since it can contain multiple experiments and isn't associated with any one)
+    * If it contains multiple experiments, shows the value of the most valuable one.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/scienceBox.cfg#L54-L61)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceContainerIndicator.cs)
 
 ---
 ## ModuleScienceDataIndicator
@@ -392,10 +410,16 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **Requirements:**
     * Must be on a part that has a ModuleScienceExperiment.
 * **Fields:**
+    * `experimentID`:  Optional. Specifies the experiment to which this indicator applies. If omitted, will just use the first ModuleScienceExperiment found on the part. (Specifying this field is usually not necessary, since most parts will only have one science experiment on them. However, if you have a single part that allows multiple science experiments, you can use this field to specify which one the indicator pertains to.)
     * `dataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains science data. If omitted, defaults to `$CrewScientist`.
     * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains no science data. If omitted, defaults to `$Off`.
     * `partialDataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains "partial" science data: i.e. when you've previously *transmitted* this science result, but have never physically recovered the result before. If not specified, will use `dataColor` in this state.
     * `lowDataColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the instrument contains "nearly worthless" science data: i.e. when this result has been recovered before, so it's worth zero or close to zero. If not specified, will use `dataColor` in this state.
+    * `highScienceThreshold`:  Optional.  Specifies the fractional value (in the range 0-1) above which science value should be considered "high". Defaults to 0.7 if not specified.
+    * `lowScienceThreshold`:  Optional.  Specifies the fractional value (in the range 0-1) below which science value should be considered "low". Defaults to 0.15 if not specified.
+* **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
+    * `highScienceThreshold` (see above)
+    * `lowScienceThreshold` (see above)
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/goo.cfg#L49-L56)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleScienceDataIndicator.cs)
 
