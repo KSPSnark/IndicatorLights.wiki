@@ -126,6 +126,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `offMillis`:  Optional. A float, specifying the length of the "off" phase of the blink cycle, in milliseconds. Defaults to 500.
     * `phase`: Optional. A float, in the range 0 to 1 (defaults to 0), specifying the "phase" of the blink cycle. Useful for making lights that blink in sequence rather than unison.
     * `blinkEnabled`:  Optional. Boolean specified whether the blinking is currently turned on or off. Defaults to false.
+    * `uiToggle`:  Optional. A [UI_Scene](http://docuwiki-kspapi.rhcloud.com/#/classes/UI_Scene) value that controls where the toggle's UI is visible. Allowed values: None, Editor, Flight, All. If omitted, defaults to All.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L83-L87)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCustomBlink.cs)
 
