@@ -80,7 +80,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * Off by default. [Player config setting](/KSPSnark/IndicatorLights/wiki/Player-Guide#configuration) is available to make it on by default.
 * **Fields:**
     * `slot`:  Required. An integer indicating which crew slot the indicator is tracking, with 0 being the first slot.
-    * `toggleName`:  Optional. A string that references a toggle module (e.g. [ModuleCrewIndicatorToggle](#modulecrewindicatortoggle)) to control whether the crew indicator is on or off. If omitted, the indicator is always on.
+    * `toggleName`:  Optional. A [toggle string](/KSPSnark/IndicatorLights/wiki/Toggle-syntax) (e.g. a reference to a [ModuleCrewIndicatorToggle](#modulecrewindicatortoggle)) to control whether the crew indicator is on or off. If omitted, the indicator is always on.
     * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the crew slot is unoccupied. If omitted, defaults to `$Off`.
     * `pilotColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a pilot occupies the slot. If omitted, defaults to `$CrewPilot`.
     * `engineerColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when an engineer occupies the slot. If omitted, defaults to `$CrewEngineer`.
