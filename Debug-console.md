@@ -14,7 +14,7 @@ To find out what it can do and what the arguments are, consult the documentation
 The following functionality is currently supported:
 
 * List all the parts on the ship that have IndicatorLights functionality on them
-* Find out the names of the meshes on a part (which you can use in setting up config)
+* Find out the names of the meshes on a part (which you can use in [setting up a ModuleControllableEmissive](/KSPSnark/IndicatorLights/wiki/Setting-up-a-ModuleControllableEmissive))
 * List detailed info about a particular part (e.g. what meshes, emissives, and controllers there are)
 * Make a "live" edit to the [IndicatorLights syntax](/KSPSnark/IndicatorLights/wiki/IndicatorLights-syntax-overview) controlling a module, and instantly see the effect in-game
 * Flip a global on/off switch that controls all indicator lights (when turned off, they all go dark).
