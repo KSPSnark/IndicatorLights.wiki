@@ -149,7 +149,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 
 ---
 ## ModuleDataTransmitterIndicator
-* ** What it does:**
+* **What it does:**
     * Shows whether an antenna is currently transmitting science.
     * Supports `IToggle` (true when transmission is taking place).
 * **Things that use it:**
@@ -159,6 +159,8 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **Fields:**
     * `busyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when data transmission is taking place. If omitted, defaults to `random($ToggleLED,$Off,100,0.5)`.
     * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when data transmission is taking place. If omitted, defaults to `$Off`.
+* **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
+    * `dataRate`: Indicates the rate with which the antenna transmits data.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/antennas/mediumRelayDish.cfg#L57)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleDataTransmitterIndicator.cs)
 
