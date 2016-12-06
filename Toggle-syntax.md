@@ -154,3 +154,24 @@ This converts an input [scalar value](/KSPSnark/IndicatorLights/wiki/Scalar-synt
 * **maximum:** A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) representing the highest allowable value.
 
 **Example:** `between(foo, 0, 1)` means "return true if foo >= 0 and false if foo <= 0".  This yields exactly the same result as if you had said `and(ge(foo, 0), le(foo, 1))`, but with simpler syntax and (potentially) somewhat better performance.
+
+
+### `situation`
+This is a toggle that evaluates to true if the current vessel's situation matches any of a specified list. You can use this if, for example, you want to have an indicator like "show one thing if I'm landed, something else if I'm not."
+
+**`situation(situation1, situation2, ...)`**
+
+**Parameters:**
+* Must specify one or more situations.
+* Each situation provided must be one of the [Vessel.Situations enum values](http://docuwiki-kspapi.rhcloud.com/#/classes/Vessel?scrollTo=SituationsN). Here's the list of valid ones (note, if you make a mistake, there will be a logged error message that tells you what all the valid values are):
+    * LANDED
+    * SPLASHED
+    * PRELAUNCH
+    * FLYING
+    * SUB_ORBITAL
+    * ORBITING
+    * ESCAPING
+    * DOCKED
+
+**Example:** `situation(LANDED, SPLASHED, PRELAUNCH)` means "return true if the vessel is landed, splashed, or hasn't left the launchpad yet". See the [VesselSituation.cfg example file](/KSPSnark/IndicatorLights/blob/master/examples/VesselSituation.cfg) for a working example of how this syntax can be used.
+
