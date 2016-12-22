@@ -13,6 +13,7 @@ A ModuleControllableEmissive has just two properties which you must set, in orde
     * However, if there are multiple meshes with the same name and you want to drive only *some* of them, there's a way to do that; see below.
 * **`emissiveName`:** A unique identifier for this emissive, which controllers will use to reference it.
     * This can be whatever you like; just pick something readable. Its only consumer will be the ModuleEmissiveControllers that you add.
+* There's also an optional property, `renderType`, which can be used to work with Unity shaders other than emissive ones. See [Working with different shader types](#working-with-different-shader-types) section, below.
 
 The exact syntax of the `target` string could be one of two types, depending on whether the mesh is a "native" piece of the part itself, or whether it was "bolted on" via ModuleManager config.
 
@@ -95,6 +96,14 @@ For an example of this design in action, see the [Clamp-O-Tron Sr. docking port 
 * Therefore, there's one ModuleControllableEmissive for the three `squareLamp` meshes, and one ModuleControllableEmissive for the three`squareLamp2` meshes.
 * Both of those ModuleControllableEmissives have ***the same*** `emissiveName = indicator`.
 * That accomplishes what we want, because any ModuleEmissiveController that we later set up (see below) to point at the emissive named `indicator` will automatically drive *every* ModuleControllableEmissive with that name.
+
+---
+## Working with different shader types
+By default, ModuleControllableEmissive sets the *emissive* color on the target mesh or meshes (i.e., identified by the Unity shader property ID `_EmissiveColor`.
+
+However, if you're working with a different shader and need to set the *tint* color instead (shader property ID `_TintColor`), you can do so.
+
+ModuleControllableEmissive has an optional property, `renderType`, which you can set to either `emissive` or `tint`.  By default, it's set to `emissive`.  Just add `renderType = tint` to make it set the tint color instead.
 
 ---
 ## Help! It's not working! How do I debug this?
