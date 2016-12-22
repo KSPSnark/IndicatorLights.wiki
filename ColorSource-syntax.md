@@ -39,11 +39,12 @@ The following sections describe the syntax for each of these types of ColorSourc
 
 This is the simplest form of ColorSource; it just specifies the RGB components of a constant color.
 
-A literal ColorSource has the form:
+A literal ColorSource has one of the following forms:
 
-**`#xxxxxx`**
+* RGB: **`#xxxxxx`**
+* RGBA: **`#xxxxxxxx`**
 
-...where the `x`'s are hexadecimal digits 0-9, A-F.  The first two digits are the red component, the next two are green, the last two are blue.  Some examples:
+...where the `x`'s are hexadecimal digits 0-9, A-F.  The first two digits are the red component, the next two are green, the next two are blue. In the eight-digit form, the last two digits are the alpha component (which defaults to FF in the six-digit form, i.e. `#xxxxxx` is equivalent to `#xxxxxxFF`).  Some examples:
 
 * `#000000` - black
 * `#FF0000` - red
