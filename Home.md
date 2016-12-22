@@ -17,15 +17,6 @@ Adds various helpful LED "indicators" to enhance your ships.  Broadly speaking, 
 * **[KSP Forum Thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/)**
 
 
-#### IMPORTANT:   This is a *pre-release*
-
-Please note that IndicatorLights is currently in **pre-release**.  In practical terms, this is what it means to you:
-
-* Everything you see here is fully-functional and you can use it to your heart's content.
-* However, it's not yet feature-complete (there's a lot of stuff I plan to add that's not there yet).
-* It's also not "style-complete":  there are parts in here that have only very rudimentary models, with known cosmetic issues. I'm more of a programmer than a modeler.  I'll be revisiting the visual style later; right now I'm focusing on adding the functionality I want.
-* Until I get to the point that I call it "released" rather than "pre-release", I reserve the right to make breaking changes when updating to new versions.
-
 
 ---
 ## Documentation
