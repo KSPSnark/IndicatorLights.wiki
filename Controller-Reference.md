@@ -270,13 +270,13 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * Supports `IToggle` (true when resource is enabled).
 * **Things that use it:**
     * [batteries](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/batteries.png)
-* **Requirements:**
-    * Must be on a part that has resources.
 * **Fields:**
     * `resourceName`:  Optional. A string that specifies which resource the indicator tracks. If omitted, will track the first resource on the part. (You only need to specify this in cases where more than one resource is present.)
     * `enabledColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is enabled. If omitted, defaults to `$ToggleLED`.
     * `disabledColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is disabled. If omitted, defaults to `$Off`.
-* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L33-L38)**
+    * `searchStrategy`:  Optional. Determines *where* (i.e. in which part) the module will look for resources.  Valid values are `host` (which will cause it to use the part where this module lives) or `parent` (which will cause it to use the parent of that part). If omitted, defaults to `host`.
+* **[Example usage 1](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L33-L38)**
+* **[Example usage 2](/KSPSnark/IndicatorLights/blob/master/examples/AttachableResourceIndicator.cfg#L31-L37)** (demonstrates usage of `searchStrategy = parent`)
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceEnabledIndicator.cs)
 
 ---
@@ -287,8 +287,6 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * Supports `IToggle` (true when any amount of resource is present).
 * **Things that use it:**
     * [batteries](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/batteries.png)
-* **Requirements:**
-    * Must be on a part that has resources.
 * **Fields:**
     * `resourceName`:  Optional. A string that specifies which resource the indicator tracks. If omitted, will track the first resource on the part. (You only need to specify this in cases where more than one resource is present.)
     * `highColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is nearly full. If omitted, defaults to `$HighResource`.
@@ -299,11 +297,13 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `lowThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource low" color will be used. Defaults to 0.3.
     * `criticalThreshold`:  Optional. A float in the range 0-1 that indicates the resource fraction below which the "resource nearly empty" color will be used. Defaults to 0.03.
     * `emptyColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the resource is completely empty. If omitted, defaults to `$Off`.
+    * `searchStrategy`:  Optional. Determines *where* (i.e. in which part) the module will look for resources.  Valid values are `host` (which will cause it to use the part where this module lives) or `parent` (which will cause it to use the parent of that part). If omitted, defaults to `host`.
 * **Defined [static fields](/KSPSnark/IndicatorLights/wiki/Static-syntax):**
     * `highThreshold` (see above)
     * `mediumThreshold` (see above)
     * `criticalThreshold` (see above)
-* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L31)**
+* **[Example usage 1](/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z400Indicator.cfg#L29-L31)**
+* **[Example usage 2](/KSPSnark/IndicatorLights/blob/master/examples/AttachableResourceIndicator.cfg#L26-L29)** (demonstrates usage of `searchStrategy = parent`)
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleResourceLevelIndicator.cs)
 
 
