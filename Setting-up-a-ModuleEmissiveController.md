@@ -83,7 +83,7 @@ Here's the list of currently available controller types:
 * **[ModuleScalarIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulescalarindicator):** Displays one of several colors, depending the value of an arbitrary scalar input is true or false.
 * **[ModuleScienceAvailabilityIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulescienceavailabilityindicator):** Shows that science is available to acquire in the current location.
 * **[ModuleScienceContainerIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulesciencecontainerindicator):** Uses color to display the data content of a science container (such as the "science box" introduced in KSP 1.2).
-* **[ModuleScienceDataIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulesciencedataindicator): Uses color to display the data content of a science instrument.
+* **[ModuleScienceDataIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulesciencedataindicator):** Uses color to display the data content of a science instrument.
 * **[ModuleToggleLED](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduletoggleled):** An on/off toggle that the player can activate via right-click menu or action group.
 
 (Note that the above list is growing as IndicatorLights expands.  If you can't find the controller type that you need in this list, please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to ask about it! Feature requests are welcome.)
