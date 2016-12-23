@@ -17,8 +17,11 @@ IndicatorLights works by having a controller driving an emissive which drives a 
 
 The way IndicatorLights implements that arrow from "ModuleEmissiveController" to "ModuleControllableEmissive" is via the `emissiveName` property.  Every ModuleControllableEmissive has an `emissiveName`.  To point your controller at it, just set your *controller's* `emissiveName` to match the *emissive's* `emissiveName`.
 
-Note that your controller will drive *all* emissives that have the same name.
+Here's an example:  the [Mk1-2 pod config](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1-2pod.cfg#L74-L90) that adds three crew indicators.  Note that there are three controllers, and each one specifies a different `emissiveName`, so that each one of them controls a different emissive.
 
+Note that your controller will drive *all* emissives that have the same name. For example, here's the [Clamp-o-tron Sr. docking port config](/KSPSnark/IndicatorLights/blob/master/files/Parts/dockingPorts/largePort.cfg#L105) that adds indicators for fuel crossfeed status and docking-field state. Note that there's just one controller, and it specifies just one `emissiveName`, even though there are two ModuleControllableEmissives here.  That's because [both of them have the same `emissiveName`](/KSPSnark/IndicatorLights/blob/master/files/Parts/dockingPorts/largePort.cfg#L67-L77), so this controller will control both of them.
+
+(The big docking port makes for an interesting case study. It has to use two different ModuleControllableEmissives because it has two *different* meshes with different names that need to be controlled.  If this were just a case of having multiple meshes with the *same* name, such as [on the Z1K battery](https://github.com/KSPSnark/IndicatorLights/blob/master/files/Parts/batteries/Z1KIndicator.cfg#L20-L50), then one could just have a single ModuleControllableEmissive whose `target` value would encompass all the meshes.) 
 
 ### When *not* to set `emissiveName`
 
