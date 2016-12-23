@@ -62,20 +62,28 @@ IndicatorLights includes a variety of controllers to do all sorts of things. Dec
 
 Note that most controllers are designed to be very simple, and just do one thing. This is quite deliberate: it's to maximize flexibility by allowing you to wire together multiple controllers in sequence, like Lego blocks, so that you can build complex behaviors out of simple pieces.  Therefore, it to achieve the desired effect, you may need to break down your desired functionality into its component pieces, choose various controllers to handle those pieces, and then wire them together appropriately.  See the complex design example section below to watch this process in action.
 
-Here's the list of controller types available as of pre-release v0.9.
+Here's the list of currently available controller types:
 
+* **[ModuleBiomeScannerIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulebiomescannerindicator):** Indicates whether the current biome can be scanned or not.
+* **[ModuleBooleanIndicator](https://github.com/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulebooleanindicator):** Displays one of two colors, depending on whether an arbitrary toggle input is true or false.
 * **[ModuleConverterIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleconverterindicator):** On/off indicator showing when a resource converter is active.
 * **[ModuleCrewIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicator):** On/off indicator showing when a crew slot is occupied. Color indicates profession of occupant.
 * **[ModuleCrewIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecrewindicatortoggle):** An input toggle with UI and action groups, useful for toggling sets of crew indicators on/off at once. (Does not directly drive emissives itself.)
 * **[ModuleCustomBlink](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomblink):** Blinking animation with editor UI that allows the player to customize the behavior.
 * **[ModuleCustomColoredEmissive](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulecustomcoloredemissive):** A simple constant color, with editor UI that allows the player to pick the color via UI sliders.
+* **[ModuleDataTransmitterIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduledatatransmitterindicator):** Shows whether an antenna is currently transmitting science.
 * **[ModuleDockingCrossfeedIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduledockingcrossfeedindicator):** A bi-state indicator that shows whether a docking port's fuel crossfeed is enabled or not.
 * **[ModuleDockingStateIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduledockingstateindicator):**  An indicator that shows when a docking port's docking field is engaged.
 * **[ModuleIndicatorToggle](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleindicatortoggle):** A general-purpose input toggle with UI and action groups, useful as a control input for other controllers. (Does not directly drive emissives itself.)
+* **[ModuleOrbitalSurveyorIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleorbitalsurveyorindicator):** Shows the status of an orbital surveyor (e.g. can it take a scan or not).
 * **[ModuleReactionWheelIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulereactionwheelindicator):** Shows the status of a reaction wheel: its mode, whether it's turned on, whether it has electricity.
 * **[ModuleResourceEnabledIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourceenabledindicator):** A bi-state indicator that shows whether a resource container is enabled.
 * **[ModuleResourceLevelIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourcelevelindicator):** A color-coded indicator that shows how full a resource container is.
-* **[ModuleScienceExperimentIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulescienceexperimentindicator):** A bi-state indicator that shows whether a science instrument contains data.
+* **[ModuleResourceScannerIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduleresourcescannerindicator):** Indicates the relative degree of resource concentration found by the scanner: none, low, medium, high.
+* **[ModuleScalarIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulescalarindicator):** Displays one of several colors, depending the value of an arbitrary scalar input is true or false.
+* **[ModuleScienceAvailabilityIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulescienceavailabilityindicator):** Shows that science is available to acquire in the current location.
+* **[ModuleScienceContainerIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulesciencecontainerindicator):** Uses color to display the data content of a science container (such as the "science box" introduced in KSP 1.2).
+* **[ModuleScienceDataIndicator](/KSPSnark/IndicatorLights/wiki/Controller-Reference#modulesciencedataindicator): Uses color to display the data content of a science instrument.
 * **[ModuleToggleLED](/KSPSnark/IndicatorLights/wiki/Controller-Reference#moduletoggleled):** An on/off toggle that the player can activate via right-click menu or action group.
 
 (Note that the above list is growing as IndicatorLights expands.  If you can't find the controller type that you need in this list, please post in the [IndicatorLights forum thread](http://forum.kerbalspaceprogram.com/index.php?/topic/137806-112-indicatorlights-v08-small-convenient-informative/) to ask about it! Feature requests are welcome.)
