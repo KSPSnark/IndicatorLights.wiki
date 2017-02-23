@@ -86,6 +86,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `engineerColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when an engineer occupies the slot. If omitted, defaults to `$CrewEngineer`.
     * `scientistColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a scientist occupies the slot. If omitted, defaults to `$CrewScientist`.
     * `touristColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when a tourist occupies the slot. If omitted, defaults to `$CrewTourist`.
+    * `otherColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when some other type of kerbal than the above (i.e. from a mod that adds new kerbal types) occupies the slot. If omitted, defaults to `$Unknown`.
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/mk1pod.cfg#L46-L50)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleCrewIndicator.cs)
 
