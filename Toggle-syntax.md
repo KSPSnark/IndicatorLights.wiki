@@ -175,3 +175,31 @@ This is a toggle that evaluates to true if the current vessel's situation matche
 
 **Example:** `situation(LANDED, SPLASHED, PRELAUNCH)` means "return true if the vessel is landed, splashed, or hasn't left the launchpad yet". See the [VesselSituation.cfg example file](/KSPSnark/IndicatorLights/blob/master/examples/VesselSituation.cfg) for a working example of how this syntax can be used.
 
+
+### `hasCrewEffect`
+This is a toggle that evaluates to true if the crew in the part has a particular specified skill (such as "can operate drills" or "can reset science experiments"). It can be set up to apply either to a particular crew slot, or to the part as a whole.
+
+**`hasCrewEffect(effectName, slot)`**
+
+**`hasCrewEffect(effectName, slot, minLevel)`**
+
+**Parameters:**
+* **effectName:** Required. A string, giving the name of a particular effect for some type of kerbal. Here is the list of all effect names in the stock game (note that mods could add additional effect types):
+    * AutopilotSkill
+    * ConverterSkill
+    * DrillSkill
+    * ExternalExperimentSkill
+    * FullVesselControlSkill
+    * GeeForceTolerance
+    * PartScienceReturn
+    * RepairSkill
+    * ScienceResetSkill
+    * ScienceSkill
+    * SpecialExperimentSkill
+    * VesselScienceReturn
+* **slot:** Required. A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) specifying which crew slot has to match the required effect in order for the toggle to evaluate to true. If this is set to 0 or greater, it specifies a particular crew slot on the part. If it's set to a negative number, it means "evaluate to true if *any* crew slot matches."
+* **minLevel:** Optional. A [static value](/KSPSnark/IndicatorLights/wiki/Static-syntax) specifying the minimum level of that effect required for the toggle to evaluate to true. If omitted, defaults to "no minimum, any level is okay".
+
+**Example 1:**  `hasCrewEffect(DrillSkill, -1, 2)` means "evaluate to true if any crew on the part has the DrillSkill and is level 2 or higher."
+
+**Example 2:** `hasCrewEffect(ScienceSkill, 0)` means "evaluate to true if the crew in slot 0 has the ScienceSkill at all (even if it's only level zero)". See [scienceLab.cfg](/KSPSnark/IndicatorLights/blob/master/files/Parts/crewable/scienceLab.cfg) for a working example of this usage.
