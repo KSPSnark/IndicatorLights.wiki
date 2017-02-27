@@ -70,6 +70,7 @@ The number and type of parameters will depend on what the function is.
 The following functions are currently supported (more may be added in the future):
 * **Aggregation of multiple inputs:** [`and`](#and), [`or`](#or)
 * **Data type conversion:** [`gt`](#gt), [`lt`](#lt), [`ge`](#ge), [`le`](#le), [`between`](#between)
+* **Game state:** [`situation`](#situation), [`hasCrewEffect`](#hascreweffect)
 
 ### `and`
 This takes the logical AND of two or more toggle inputs.
