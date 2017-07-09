@@ -35,6 +35,7 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 * **What it does:**
     * Displays one of two colors, depending on whether an arbitrary toggle control is true or false.
     * Supports `IToggle` (indicates the state of the source toggle).
+    * Very useful and flexible when used with [field@module syntax](/KSPSnark/IndicatorLights/wiki/Toggle-syntax#reference), since that allows you to base toggle control on any arbitrary boolean field of any PartModule, even if it's one that IndicatorLights doesn't know anything about. [Here's an example.](/KSPSnark/IndicatorLights/blob/master/files/Parts/science/telescope.cfg#L49)
 * **Things that use it:**
     * Nothing, currently. However, see below for link to sample config.
 * **Fields:**
