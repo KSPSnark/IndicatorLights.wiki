@@ -101,9 +101,9 @@ For an example of this design in action, see the [Clamp-O-Tron Sr. docking port 
 ## Working with different shader types
 By default, ModuleControllableEmissive sets the *emissive* color on the target mesh or meshes (i.e., identified by the Unity shader property ID `_EmissiveColor`).
 
-However, if you're working with a different shader and need to set the *tint* color instead (shader property ID `_TintColor`), you can do so.
+However, if you're working with a different shader and need to set the *tint* color instead (shader property ID `_TintColor`), you can do so.  Diffuse color can also be controlled (shader property ID `_Color`).
 
-ModuleControllableEmissive has an optional property, `renderType`, which you can set to either `emissive` or `tint`.  By default, it's set to `emissive`.  Just add `renderType = tint` to make it set the tint color instead.
+ModuleControllableEmissive has an optional property, `renderType`, which you can set to `emissive`, `tint`, or `main`.  By default, it's set to `emissive`.  Just add `renderType = tint` or `renderType = main` to set a different color type instead.
 
 ---
 ## Help! It's not working! How do I debug this?
