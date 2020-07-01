@@ -182,6 +182,22 @@ This is a toggle that evaluates to true if the current vessel's situation matche
 **Example:** `situation(LANDED, SPLASHED, PRELAUNCH)` means "return true if the vessel is landed, splashed, or hasn't left the launchpad yet". See the [VesselSituation.cfg example file](/KSPSnark/IndicatorLights/blob/master/examples/VesselSituation.cfg) for a working example of how this syntax can be used.
 
 
+### `controlLevel`
+This is a toggle that evaluates to true if the current vessel's control level (e.g. due to CommNet status) matches any of a specified list.
+
+**`controlLevel(level1, level2, ...)`**
+
+**Parameters:**
+* Must specify one or more control levels.
+* Each control level provided must be one of the `Vessel.ControlLevel` enum values. Here's the list of valid ones (note, if you make a mistake, there will be a logged error message that tells you what all the valid values are):
+    * NONE
+    * PARTIAL_UNMANNED
+    * PARTIAL_MANNED
+    * FULL
+
+**Example:** `controlLevel(FULL, PARTIAL_UNMANNED, PARTIAL_MANNED)` means "return true if the vessel has any control at all". See the [VesselControlLevel.cfg example file](/KSPSnark/IndicatorLights/blob/master/examples/VesselControlLevel.cfg) for a working example of how this syntax can be used.
+
+
 ### `hasCrewEffect`
 This is a toggle that evaluates to true if the crew in the part has a particular specified skill (such as "can operate drills" or "can reset science experiments"). It can be set up to apply either to a particular crew slot, or to the part as a whole.
 
