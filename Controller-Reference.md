@@ -463,5 +463,6 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
     * `activeColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned on. If omitted, defaults to `$ToggleLED`.
     * `inactiveColor`:  Optional. A [ColorSource string](/KSPSnark/IndicatorLights/wiki/ColorSource-syntax) specifying the color to display when the toggle is turned off. If omitted, defaults to `$Off`.
     * `status`:  Optional. Boolean that indicates the on/off status of the toggle. Defaults to false.
+    * `statusText`:  Optional. Sets the UI text to display for the toggle button. Defaults to "Toggle LED".
 * **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/indicatorLightSmall/indicatorLightSmall.cfg#L44-L58)**
 * [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleToggleLED.cs)
