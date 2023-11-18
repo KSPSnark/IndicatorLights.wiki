@@ -52,6 +52,7 @@ The reference syntax is very simple.
     * This syntax variant is useful in that it allows you to use any numeric field of *any* PartModule (not just IndicatorLights modules): e.g. stock modules, or even modules from other mods.
     * However, it does have some important limitations to be aware of. It only works on public fields that are annotated as "KSPField". Also, for non-IndicatorLights module, there's no way to distinguish individual modules by name-- only by module type.  So if you target `someField@ModuleFoo`, it will just use the first ModuleFoo that it finds; there's no way to pick "which one" if there happens to be more than one ModuleFoo on the part.
     * See example file [ArbitraryFieldInputs.cfg](/KSPSnark/IndicatorLights/blob/master/examples/ArbitraryFieldInputs.cfg) for how to use this syntax.
+* **`this` keyword:** Any controller that implements `IScalar` can use the reserved word `this` in any scalar context within its ColorSource syntax. The value of `this`, as a scalar, will be evaluated as "the current scalar value of this controller".
 
 Note that you can only use the class name for a controller if it *doesn't* set a `controllerName`.  Essentially, what using the class name does is, "find the first module on the part of this type that doesn't have a `controllerName` set, and use the output value of that."
 
