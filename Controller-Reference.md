@@ -339,6 +339,30 @@ Modules supporting IScalar and/or IToggle can be referenced using scalar syntax 
 
 
 ---
+## ModuleSasIndicator
+* **What it does:**
+    * On/off state indicates whether SAS is active for the current vessel.
+    * When it's on, the indicator color shows which SAS mode is active.
+    * Supports `IToggle` (indicates whether SAS is on or off).
+* **Things that use it:**
+    * [avionics nosecone](https://raw.githubusercontent.com/KSPSnark/IndicatorLights/master/screenshots/sas.png)
+* **Fields:**
+    * `stabilityAssistColor`:  Color to display when SAS is in "stability assist" mode. Defaults to white.
+    * `progradeColor`:  Color to display when SAS is in "hold prograde" mode. Defaults to yellow.
+    * `retrogradeColor`:  Color to display when SAS is in "hold retrograde" mode. Defaults to yellow.
+    * `normalColor`:  Color to display when SAS is in "hold normal" mode. Defaults to magenta.
+    * `antinormalColor`:  Color to display when SAS is in "hold anti-normal" mode. Defaults to magenta.
+    * `radialInColor`:  Color to display when SAS is in "hold radial in" mode. Defaults to cyan.
+    * `radialOutColor`:  Color to display when SAS is in "hold radial out" mode. Defaults to cyan.
+    * `targetColor`:  Color to display when SAS is in "hold target" mode. Defaults to magenta.
+    * `antitargetColor`:  Color to display when SAS is in "hold anti-target" mode. Defaults to magenta.
+    * `maneuverColor`:  Color to display when SAS is in "hold maneuver" mode. Defaults to blue.
+    * `inactiveColor`:  Color to display when SAS is inactive.  Defaults to `$Off`.
+* **[Example usage](/KSPSnark/IndicatorLights/blob/master/files/Parts/cones/avionicsCone.cfg#L30-L33)**
+* [Source code](/KSPSnark/IndicatorLights/blob/master/src/ModuleSasIndicator.cs)
+
+
+---
 ## ModuleScalarIndicator
 * **What it does:**
     * Displays one of several colors, depending the value of an arbitrary scalar input is true or false.
